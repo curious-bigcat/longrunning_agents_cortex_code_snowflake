@@ -1,0 +1,457 @@
+{
+  "project": "FIN_RISK_DB - Fraud & Compliance Agent",
+  "total_features": 45,
+  "categories": ["Fraud Detection", "AML Compliance", "KYC Verification", "Reporting"],
+  "features": [
+    {
+      "feature_id": "FD001",
+      "category": "Fraud Detection",
+      "name": "Transaction Velocity Check",
+      "description": "Dynamic Table to flag users with 5+ transactions over $5k in 24 hours",
+      "type": "dynamic_table",
+      "status": "failing",
+      "priority": "high",
+      "dependencies": []
+    },
+    {
+      "feature_id": "FD002",
+      "category": "Fraud Detection",
+      "name": "Cross-Border Transaction Alerts",
+      "description": "Dynamic Table to monitor high-value cross-border transactions",
+      "type": "dynamic_table",
+      "status": "failing",
+      "priority": "high",
+      "dependencies": []
+    },
+    {
+      "feature_id": "FD003",
+      "category": "Fraud Detection",
+      "name": "Account Takeover Detection",
+      "description": "ML model to detect account takeover based on behavioral anomalies",
+      "type": "ml_model",
+      "status": "failing",
+      "priority": "high",
+      "dependencies": []
+    },
+    {
+      "feature_id": "FD004",
+      "category": "Fraud Detection",
+      "name": "Unusual Spending Pattern Detection",
+      "description": "Identify customers with spending 3x above their average",
+      "type": "view",
+      "status": "failing",
+      "priority": "medium",
+      "dependencies": []
+    },
+    {
+      "feature_id": "FD005",
+      "category": "Fraud Detection",
+      "name": "Multiple Payment Methods Alert",
+      "description": "Flag accounts using 3+ different payment methods in 48 hours",
+      "type": "view",
+      "status": "failing",
+      "priority": "medium",
+      "dependencies": []
+    },
+    {
+      "feature_id": "FD006",
+      "category": "Fraud Detection",
+      "name": "Late Night Transaction Monitoring",
+      "description": "Monitor transactions occurring between 2 AM - 5 AM local time",
+      "type": "view",
+      "status": "failing",
+      "priority": "low",
+      "dependencies": []
+    },
+    {
+      "feature_id": "FD007",
+      "category": "Fraud Detection",
+      "name": "Merchant Risk Scoring",
+      "description": "Calculate risk scores for merchants based on transaction patterns",
+      "type": "udf",
+      "status": "failing",
+      "priority": "medium",
+      "dependencies": []
+    },
+    {
+      "feature_id": "FD008",
+      "category": "Fraud Detection",
+      "name": "Device Fingerprint Analysis",
+      "description": "Track suspicious patterns in device usage across accounts",
+      "type": "view",
+      "status": "failing",
+      "priority": "medium",
+      "dependencies": []
+    },
+    {
+      "feature_id": "FD009",
+      "category": "Fraud Detection",
+      "name": "IP Address Reputation Check",
+      "description": "Flag transactions from known malicious IP ranges",
+      "type": "view",
+      "status": "failing",
+      "priority": "low",
+      "dependencies": []
+    },
+    {
+      "feature_id": "FD010",
+      "category": "Fraud Detection",
+      "name": "Refund Abuse Detection",
+      "description": "Identify patterns of excessive refund requests",
+      "type": "view",
+      "status": "failing",
+      "priority": "low",
+      "dependencies": []
+    },
+    {
+      "feature_id": "AML001",
+      "category": "AML Compliance",
+      "name": "Currency Transaction Report (CTR) Alerts",
+      "description": "Dynamic Table for transactions exceeding $10k requiring CTR filing",
+      "type": "dynamic_table",
+      "status": "failing",
+      "priority": "high",
+      "dependencies": []
+    },
+    {
+      "feature_id": "AML002",
+      "category": "AML Compliance",
+      "name": "Structuring Detection",
+      "description": "Identify potential structuring (multiple txns just below $10k threshold)",
+      "type": "view",
+      "status": "failing",
+      "priority": "high",
+      "dependencies": []
+    },
+    {
+      "feature_id": "AML003",
+      "category": "AML Compliance",
+      "name": "Suspicious Activity Report (SAR) Generator",
+      "description": "Automated SAR case creation based on predefined rules",
+      "type": "stored_procedure",
+      "status": "failing",
+      "priority": "high",
+      "dependencies": ["AML001", "AML002"]
+    },
+    {
+      "feature_id": "AML004",
+      "category": "AML Compliance",
+      "name": "PEP Transaction Monitoring",
+      "description": "Enhanced monitoring for Politically Exposed Persons",
+      "type": "view",
+      "status": "failing",
+      "priority": "high",
+      "dependencies": []
+    },
+    {
+      "feature_id": "AML005",
+      "category": "AML Compliance",
+      "name": "Watchlist Screening",
+      "description": "Cross-reference customers against sanctions watchlists",
+      "type": "view",
+      "status": "failing",
+      "priority": "high",
+      "dependencies": []
+    },
+    {
+      "feature_id": "AML006",
+      "category": "AML Compliance",
+      "name": "Layering Detection",
+      "description": "Identify complex fund movement patterns indicative of layering",
+      "type": "view",
+      "status": "failing",
+      "priority": "medium",
+      "dependencies": []
+    },
+    {
+      "feature_id": "AML007",
+      "category": "AML Compliance",
+      "name": "Wire Transfer Monitoring",
+      "description": "Monitor all wire transfers for suspicious patterns",
+      "type": "view",
+      "status": "failing",
+      "priority": "medium",
+      "dependencies": []
+    },
+    {
+      "feature_id": "AML008",
+      "category": "AML Compliance",
+      "name": "High-Risk Jurisdiction Alerts",
+      "description": "Flag transactions involving FATF high-risk jurisdictions",
+      "type": "view",
+      "status": "failing",
+      "priority": "high",
+      "dependencies": []
+    },
+    {
+      "feature_id": "AML009",
+      "category": "AML Compliance",
+      "name": "Cash Intensive Business Monitoring",
+      "description": "Enhanced monitoring for cash-intensive business types",
+      "type": "view",
+      "status": "failing",
+      "priority": "medium",
+      "dependencies": []
+    },
+    {
+      "feature_id": "AML010",
+      "category": "AML Compliance",
+      "name": "Trade-Based Money Laundering Detection",
+      "description": "Identify unusual patterns in trade financing",
+      "type": "view",
+      "status": "failing",
+      "priority": "low",
+      "dependencies": []
+    },
+    {
+      "feature_id": "KYC001",
+      "category": "KYC Verification",
+      "name": "Identity Verification Status Dashboard",
+      "description": "View showing current KYC verification status for all customers",
+      "type": "view",
+      "status": "failing",
+      "priority": "high",
+      "dependencies": []
+    },
+    {
+      "feature_id": "KYC002",
+      "category": "KYC Verification",
+      "name": "Expired Document Alerts",
+      "description": "Flag customers with expired identification documents",
+      "type": "view",
+      "status": "failing",
+      "priority": "medium",
+      "dependencies": []
+    },
+    {
+      "feature_id": "KYC003",
+      "category": "KYC Verification",
+      "name": "Pending Verification Queue",
+      "description": "Track customers awaiting KYC verification",
+      "type": "view",
+      "status": "failing",
+      "priority": "medium",
+      "dependencies": []
+    },
+    {
+      "feature_id": "KYC004",
+      "category": "KYC Verification",
+      "name": "Enhanced Due Diligence (EDD) Triggers",
+      "description": "Identify customers requiring EDD based on risk factors",
+      "type": "view",
+      "status": "failing",
+      "priority": "high",
+      "dependencies": []
+    },
+    {
+      "feature_id": "KYC005",
+      "category": "KYC Verification",
+      "name": "Address Verification Service",
+      "description": "Validate customer addresses against external databases",
+      "type": "stored_procedure",
+      "status": "failing",
+      "priority": "medium",
+      "dependencies": []
+    },
+    {
+      "feature_id": "KYC006",
+      "category": "KYC Verification",
+      "name": "Customer Risk Score Calculator",
+      "description": "UDF to calculate composite risk score based on multiple factors",
+      "type": "udf",
+      "status": "failing",
+      "priority": "high",
+      "dependencies": []
+    },
+    {
+      "feature_id": "KYC007",
+      "category": "KYC Verification",
+      "name": "Beneficial Ownership Tracking",
+      "description": "Track and verify beneficial owners for corporate accounts",
+      "type": "view",
+      "status": "failing",
+      "priority": "medium",
+      "dependencies": []
+    },
+    {
+      "feature_id": "KYC008",
+      "category": "KYC Verification",
+      "name": "Periodic Review Scheduler",
+      "description": "Schedule periodic re-verification based on risk level",
+      "type": "task",
+      "status": "failing",
+      "priority": "low",
+      "dependencies": ["KYC006"]
+    },
+    {
+      "feature_id": "KYC009",
+      "category": "KYC Verification",
+      "name": "Source of Funds Verification",
+      "description": "Document and verify legitimate source of customer funds",
+      "type": "view",
+      "status": "failing",
+      "priority": "medium",
+      "dependencies": []
+    },
+    {
+      "feature_id": "KYC010",
+      "category": "KYC Verification",
+      "name": "Customer Profile Completeness Check",
+      "description": "Ensure all required customer information is collected",
+      "type": "view",
+      "status": "failing",
+      "priority": "medium",
+      "dependencies": []
+    },
+    {
+      "feature_id": "RPT001",
+      "category": "Reporting",
+      "name": "Daily Alert Summary Dashboard",
+      "description": "Executive summary of all alerts generated in past 24 hours",
+      "type": "view",
+      "status": "failing",
+      "priority": "high",
+      "dependencies": ["FD001", "AML001"]
+    },
+    {
+      "feature_id": "RPT002",
+      "category": "Reporting",
+      "name": "Monthly Compliance Report",
+      "description": "Generate comprehensive monthly compliance metrics",
+      "type": "stored_procedure",
+      "status": "failing",
+      "priority": "medium",
+      "dependencies": []
+    },
+    {
+      "feature_id": "RPT003",
+      "category": "Reporting",
+      "name": "Audit Trail Query Interface",
+      "description": "Searchable interface for compliance audit requirements",
+      "type": "view",
+      "status": "failing",
+      "priority": "medium",
+      "dependencies": []
+    },
+    {
+      "feature_id": "RPT004",
+      "category": "Reporting",
+      "name": "Regulatory Filing Status Tracker",
+      "description": "Track status of all CTR, SAR, and other regulatory filings",
+      "type": "view",
+      "status": "failing",
+      "priority": "high",
+      "dependencies": []
+    },
+    {
+      "feature_id": "RPT005",
+      "category": "Reporting",
+      "name": "False Positive Analysis",
+      "description": "Analyze and report on false positive alert rates",
+      "type": "view",
+      "status": "failing",
+      "priority": "low",
+      "dependencies": []
+    },
+    {
+      "feature_id": "ML001",
+      "category": "ML Models",
+      "name": "Transaction Anomaly Detection Model",
+      "description": "ML model for detecting anomalous transaction patterns",
+      "type": "ml_model",
+      "status": "failing",
+      "priority": "high",
+      "dependencies": []
+    },
+    {
+      "feature_id": "ML002",
+      "category": "ML Models",
+      "name": "Customer Churn Prediction",
+      "description": "Predict customers likely to close accounts",
+      "type": "ml_model",
+      "status": "failing",
+      "priority": "low",
+      "dependencies": []
+    },
+    {
+      "feature_id": "ML003",
+      "category": "ML Models",
+      "name": "Fraud Score Prediction Model",
+      "description": "Real-time fraud scoring for incoming transactions",
+      "type": "ml_model",
+      "status": "failing",
+      "priority": "high",
+      "dependencies": []
+    },
+    {
+      "feature_id": "GEN001",
+      "category": "GenAI Tools",
+      "name": "Regulatory Document Search Service",
+      "description": "Cortex Search service for AML/KYC regulatory documents",
+      "type": "cortex_search",
+      "status": "failing",
+      "priority": "high",
+      "dependencies": []
+    },
+    {
+      "feature_id": "GEN002",
+      "category": "GenAI Tools",
+      "name": "Transaction Semantic Model",
+      "description": "Semantic model for Cortex Analyst text-to-SQL queries",
+      "type": "semantic_model",
+      "status": "failing",
+      "priority": "high",
+      "dependencies": []
+    },
+    {
+      "feature_id": "GEN003",
+      "category": "GenAI Tools",
+      "name": "Alert Investigation Assistant",
+      "description": "GenAI-powered assistant for investigating flagged alerts",
+      "type": "cortex_agent",
+      "status": "failing",
+      "priority": "high",
+      "dependencies": ["GEN001", "GEN002"]
+    },
+    {
+      "feature_id": "INT001",
+      "category": "Integration",
+      "name": "Real-Time Alert Notification System",
+      "description": "Email/Slack notifications for critical alerts",
+      "type": "alert",
+      "status": "failing",
+      "priority": "medium",
+      "dependencies": ["FD001", "AML001"]
+    },
+    {
+      "feature_id": "INT002",
+      "category": "Integration",
+      "name": "External Watchlist API Integration",
+      "description": "Connect to external sanctions screening APIs",
+      "type": "external_function",
+      "status": "failing",
+      "priority": "medium",
+      "dependencies": []
+    },
+    {
+      "feature_id": "INT003",
+      "category": "Integration",
+      "name": "Case Management System Connector",
+      "description": "Export alerts to external case management platforms",
+      "type": "stored_procedure",
+      "status": "failing",
+      "priority": "low",
+      "dependencies": []
+    },
+    {
+      "feature_id": "DASH001",
+      "category": "Dashboard",
+      "name": "Streamlit Compliance Dashboard",
+      "description": "Interactive Streamlit app for monitoring all fraud/compliance metrics",
+      "type": "streamlit",
+      "status": "failing",
+      "priority": "high",
+      "dependencies": ["FD001", "AML001", "KYC006"]
+    }
+  ]
+}

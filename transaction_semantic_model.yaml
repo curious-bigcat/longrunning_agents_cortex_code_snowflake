@@ -1,0 +1,248 @@
+name: transaction_semantic_model
+version: 1
+
+tables:
+  - name: transactions
+    base_table:
+      database: FIN_RISK_DB
+      schema: RAW_DATA
+      table: TRANSACTIONS
+    description: "Financial transaction records for fraud and compliance monitoring"
+    columns:
+      - name: transaction_id
+        data_type: varchar
+        description: "Unique transaction identifier"
+        unique: true
+      
+      - name: user_id
+        data_type: varchar
+        description: "Customer identifier associated with the transaction"
+      
+      - name: timestamp
+        data_type: timestamp_ntz
+        description: "Transaction timestamp in UTC"
+      
+      - name: amount
+        data_type: number
+        description: "Transaction amount in the specified currency"
+      
+      - name: currency
+        data_type: varchar
+        description: "Transaction currency code (USD, EUR, GBP, etc.)"
+      
+      - name: merchant_id
+        data_type: varchar
+        description: "Merchant identifier where transaction occurred"
+      
+      - name: merchant_category
+        data_type: varchar
+        description: "Category of merchant (retail, online, restaurant, travel, etc.)"
+      
+      - name: country
+        data_type: varchar
+        description: "Country where transaction occurred"
+      
+      - name: payment_method
+        data_type: varchar
+        description: "Payment method used (credit_card, debit_card, bank_transfer, digital_wallet)"
+      
+      - name: status
+        data_type: varchar
+        description: "Transaction status (completed, pending, failed, etc.)"
+      
+      - name: ip_address
+        data_type: varchar
+        description: "IP address from which transaction was initiated"
+      
+      - name: device_id
+        data_type: varchar
+        description: "Device identifier used for the transaction"
+      
+      - name: is_international
+        data_type: boolean
+        description: "Flag indicating if transaction is international (cross-border)"
+      
+      - name: risk_score
+        data_type: number
+        description: "Transaction risk score (0-100, higher indicates more risk)"
+      
+      - name: created_at
+        data_type: timestamp_ntz
+        description: "Record creation timestamp"
+      
+      - name: updated_at
+        data_type: timestamp_ntz
+        description: "Record last update timestamp"
+
+  - name: customers
+    base_table:
+      database: FIN_RISK_DB
+      schema: RAW_DATA
+      table: CUSTOMERS
+    description: "Customer profile and KYC information"
+    columns:
+      - name: customer_id
+        data_type: varchar
+        description: "Unique customer identifier"
+        unique: true
+      
+      - name: full_name
+        data_type: varchar
+        description: "Customer full name"
+      
+      - name: email
+        data_type: varchar
+        description: "Customer email address"
+      
+      - name: phone
+        data_type: varchar
+        description: "Customer phone number"
+      
+      - name: country
+        data_type: varchar
+        description: "Customer country of residence"
+      
+      - name: date_of_birth
+        data_type: date
+        description: "Customer date of birth"
+      
+      - name: onboarding_date
+        data_type: date
+        description: "Date when customer account was created"
+      
+      - name: kyc_status
+        data_type: varchar
+        description: "KYC verification status (verified, pending, incomplete)"
+      
+      - name: risk_level
+        data_type: varchar
+        description: "Customer risk level (high, medium, low)"
+      
+      - name: account_balance
+        data_type: number
+        description: "Current account balance"
+      
+      - name: credit_limit
+        data_type: number
+        description: "Customer credit limit"
+      
+      - name: is_pep
+        data_type: boolean
+        description: "Flag indicating if customer is a Politically Exposed Person (PEP)"
+      
+      - name: watchlist_match
+        data_type: boolean
+        description: "Flag indicating if customer matches sanctions watchlist"
+      
+      - name: created_at
+        data_type: timestamp_ntz
+        description: "Record creation timestamp"
+
+relationships:
+  - name: transaction_customer
+    left_table: transactions
+    left_column: user_id
+    right_table: customers
+    right_column: customer_id
+    relationship_type: many_to_one
+    description: "Each transaction belongs to one customer"
+
+metrics:
+  - name: total_transaction_amount
+    description: "Total transaction amount"
+    expr: SUM(transactions.amount)
+  
+  - name: average_transaction_amount
+    description: "Average transaction amount"
+    expr: AVG(transactions.amount)
+  
+  - name: transaction_count
+    description: "Total number of transactions"
+    expr: COUNT(transactions.transaction_id)
+  
+  - name: unique_customers
+    description: "Number of unique customers"
+    expr: COUNT(DISTINCT transactions.user_id)
+  
+  - name: high_value_transaction_count
+    description: "Count of transactions over $5,000"
+    expr: COUNT_IF(transactions.amount > 5000)
+  
+  - name: international_transaction_count
+    description: "Count of international transactions"
+    expr: COUNT_IF(transactions.is_international = TRUE)
+  
+  - name: average_risk_score
+    description: "Average transaction risk score"
+    expr: AVG(transactions.risk_score)
+
+dimensions:
+  - name: transaction_date
+    description: "Date of transaction"
+    expr: DATE(transactions.timestamp)
+  
+  - name: transaction_month
+    description: "Month of transaction"
+    expr: DATE_TRUNC('MONTH', transactions.timestamp)
+  
+  - name: merchant_category
+    description: "Category of merchant"
+    expr: transactions.merchant_category
+  
+  - name: payment_method
+    description: "Payment method used"
+    expr: transactions.payment_method
+  
+  - name: transaction_country
+    description: "Country where transaction occurred"
+    expr: transactions.country
+  
+  - name: customer_kyc_status
+    description: "Customer KYC verification status"
+    expr: customers.kyc_status
+  
+  - name: customer_risk_level
+    description: "Customer risk level"
+    expr: customers.risk_level
+
+verified_queries:
+  - name: daily_transaction_volume
+    question: "What is the total transaction volume by day?"
+    sql: |
+      SELECT 
+        DATE(timestamp) as transaction_date,
+        SUM(amount) as total_amount,
+        COUNT(*) as transaction_count
+      FROM FIN_RISK_DB.RAW_DATA.TRANSACTIONS
+      WHERE timestamp >= DATEADD(day, -30, CURRENT_TIMESTAMP())
+      GROUP BY DATE(timestamp)
+      ORDER BY DATE(timestamp) DESC;
+  
+  - name: high_risk_transactions
+    question: "Show me transactions with high risk scores"
+    sql: |
+      SELECT 
+        transaction_id,
+        user_id,
+        amount,
+        risk_score,
+        timestamp
+      FROM FIN_RISK_DB.RAW_DATA.TRANSACTIONS
+      WHERE risk_score > 70
+      ORDER BY risk_score DESC
+      LIMIT 100;
+  
+  - name: customer_transaction_summary
+    question: "What is each customer's transaction summary?"
+    sql: |
+      SELECT 
+        c.customer_id,
+        c.full_name,
+        c.kyc_status,
+        c.risk_level,
+        COUNT(t.transaction_id) as transaction_count,
+        SUM(t.amount) as total_amount,
+        AVG(t.amount) as average_amount
+      FROM FIN_RISK_DB.RAW_DATA.CUSTOMERS c
+      LEFT JOIN FIN_RISK_DB.RAW_DATA.TRANSACTIONS t ON c.customer_id = t.user_id
+      GROUP BY c.customer_id, c.full_name, c.kyc_status, c.risk_level;
