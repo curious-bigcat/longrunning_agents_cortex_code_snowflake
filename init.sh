@@ -1,67 +1,79 @@
 #!/bin/bash
+
 set -e
 
-echo "=== FinOps Fraud Compliance - Health Check ==="
-echo ""
+echo "========================================="
+echo "Retail 360 & Churn Platform - Init Script"
+echo "========================================="
 
-# Check Snowflake connectivity
-echo "[1/4] Testing Snowflake connection..."
-snow sql -q "SELECT CURRENT_USER() as user, CURRENT_ROLE() as role, CURRENT_DATABASE() as database, CURRENT_WAREHOUSE() as warehouse" --connection default || {
-  echo "✗ Snowflake connection failed"
-  exit 1
-}
-echo "✓ Snowflake connection successful"
 echo ""
+echo "Step 1: Creating Snowflake databases and schemas..."
 
-# Check database and schemas
-echo "[2/4] Verifying FIN_RISK_DB schemas..."
-snow sql -q "USE DATABASE FIN_RISK_DB; SHOW SCHEMAS" --connection default > /dev/null || {
-  echo "✗ FIN_RISK_DB access failed"
-  exit 1
-}
-echo "✓ FIN_RISK_DB schemas accessible"
+snow sql -q "CREATE DATABASE IF NOT EXISTS RETAIL_ANALYTICS;"
+snow sql -q "USE DATABASE RETAIL_ANALYTICS;"
+
+snow sql -q "CREATE SCHEMA IF NOT EXISTS bronze COMMENT='Raw data layer with minimal transformations';"
+snow sql -q "CREATE SCHEMA IF NOT EXISTS silver COMMENT='Enriched data layer with Cortex AI sentiment';"
+snow sql -q "CREATE SCHEMA IF NOT EXISTS gold COMMENT='Final consumption layer with ML predictions';"
+snow sql -q "CREATE SCHEMA IF NOT EXISTS semantic_models COMMENT='Cortex Analyst semantic model definitions';"
+
 echo ""
+echo "Step 2: Creating stages for data ingestion..."
 
-# Check dbt setup
-echo "[3/4] Validating dbt configuration..."
-dbt debug --profiles-dir . > /dev/null 2>&1 || {
-  echo "⚠ dbt debug failed (may need to run 'dbt deps' or check profiles.yml)"
-}
-echo "✓ dbt configuration valid"
+snow sql -q "CREATE STAGE IF NOT EXISTS raw_landing COMMENT='Landing zone for raw files and product manuals';"
+
 echo ""
+echo "Step 3: Creating warehouse for compute..."
 
-# Check harness files
-echo "[4/4] Verifying harness artifacts..."
-if [ -f "dbt_checkpoint.yaml" ]; then
-  echo "✓ dbt_checkpoint.yaml found"
-else
-  echo "✗ dbt_checkpoint.yaml missing"
-  exit 1
+snow sql -q "CREATE WAREHOUSE IF NOT EXISTS COMPUTE_WH 
+  WAREHOUSE_SIZE = XSMALL 
+  AUTO_SUSPEND = 60 
+  AUTO_RESUME = TRUE 
+  COMMENT = 'Warehouse for dbt transformations and ML workloads';"
+
+snow sql -q "USE WAREHOUSE COMPUTE_WH;"
+
+echo ""
+echo "Step 4: Granting privileges..."
+
+snow sql -q "GRANT USAGE ON DATABASE RETAIL_ANALYTICS TO ROLE ACCOUNTADMIN;"
+snow sql -q "GRANT USAGE ON ALL SCHEMAS IN DATABASE RETAIL_ANALYTICS TO ROLE ACCOUNTADMIN;"
+snow sql -q "GRANT CREATE TABLE ON ALL SCHEMAS IN DATABASE RETAIL_ANALYTICS TO ROLE ACCOUNTADMIN;"
+snow sql -q "GRANT CREATE VIEW ON ALL SCHEMAS IN DATABASE RETAIL_ANALYTICS TO ROLE ACCOUNTADMIN;"
+snow sql -q "GRANT CREATE MODEL ON SCHEMA RETAIL_ANALYTICS.gold TO ROLE ACCOUNTADMIN;"
+
+echo ""
+echo "Step 5: Setting up Python virtual environment..."
+
+if [ ! -d "venv" ]; then
+  python3 -m venv venv
+  echo "Virtual environment created"
 fi
 
-if [ -f "claude-progress.txt" ]; then
-  echo "✓ claude-progress.txt found"
-else
-  echo "✗ claude-progress.txt missing"
-  exit 1
-fi
+source venv/bin/activate
 
-if [ -f "dbt_project.yml" ]; then
-  echo "✓ dbt_project.yml found"
-else
-  echo "✗ dbt_project.yml missing"
-  exit 1
-fi
+echo "Installing Python dependencies..."
+pip install --upgrade pip
+pip install dbt-snowflake snowflake-snowpark-python snowflake-ml-python pandas scikit-learn xgboost
 
 echo ""
-echo "=== Health Check Summary ==="
-echo "✓ All critical checks passed!"
-echo "✓ Ready for Development"
+echo "Step 6: Installing dbt dependencies..."
+
+cd dbt_project
+dbt deps || echo "No packages to install"
+cd ..
+
 echo ""
-echo "Work Queue Status:"
-pending_count=$(grep -c "status: pending" dbt_checkpoint.yaml || echo "0")
-completed_count=$(grep -c "status: completed" dbt_checkpoint.yaml || echo "0")
-echo "  Pending: $pending_count models"
-echo "  Completed: $completed_count models"
+echo "========================================="
+echo "✅ Initialization complete!"
+echo "========================================="
 echo ""
-echo "Next: Review dbt_checkpoint.yaml to see pending tasks"
+echo "Next steps:"
+echo "1. Activate virtual environment: source venv/bin/activate"
+echo "2. Review feature_list.json for development roadmap"
+echo "3. Start implementing bronze layer models"
+echo ""
+echo "Usage:"
+echo "  dbt run --select tag:bronze"
+echo "  dbt test --select tag:bronze"
+echo ""

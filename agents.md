@@ -1,45 +1,107 @@
+` - AI-Driven Retail 360 & Predictive Churn Platform
+
+## 1. Project Context
+
+* **Domain:** Retail Analytics & Customer Experience.
+* **Goal:** Build an end-to-end pipeline from raw data to a conversational **Cortex Agent**.
+* **Stakeholders:** Business Executives (Consumption), Data Engineers (Pipeline).
+
+## 2. Tech Stack & Requirements
+
+* **Data Platform:** Snowflake (Standard Edition or higher).
+* **Transformation:** **dbt Core/Cloud** for SQL; **Snowpark Python** for ML.
+* **Machine Learning:** **Snowpark ML** (Modeling & Registry).
+* **AI Services:** * **Cortex Analyst:** Structured Text-to-SQL (via Semantic YAML).
+* **Cortex Search:** Unstructured RAG for product manuals.
+* **Cortex Agents:** Orchestration layer for multi-tool queries.
 
 
-#🗺️ FINOPS FRAUD & COMPLIANCE AGENT OPERATING MANUALThis document guides the Agent on its role in building the multi-session Financial Risk Management system on Snowflake. The project adheres to the **Effective Harness Pattern** for reliable long-running operations.
+* **Orchestration:** **Cortex Code CLI** for development and deployment.
 
-##1. 📋 Project Overview & Environment* **Domain:** Financial Risk Management (Fraud, AML, KYC).
-* **Database:** `FIN_RISK_DB` (Operational Database).
-* **Workflow:** Structured around dbt models for data transformation, managed by local project state files.
+---
 
-###1.1. Core Schemas (FIN_RISK_DB)The agent is responsible for creating and populating five layered schemas:
+## 3. Long-Running Agent Pattern
 
-| Schema Name | Purpose | Key Artifacts |
-| --- | --- | --- |
-| `RAW_DATA` | Ingestion and Source Data. | `TRANSACTIONS`, `AML_REGULATIONS` |
-| `FRAUD_MODEL` | Rule-Based Logic & Core Features. | Dynamic Tables, Stored Procedures. |
-| `ML_MODELS` | Trained Machine Learning Assets. | `FRAUD_SCORE_MODEL` (Anomaly Detection). |
-| `GENAI_TOOLS` | Generative AI Services. | `REG_DOC_SEARCH` (Cortex Search Service). |
-| `AUDIT_LOGS` | Agent State & Observability. | `DBT_RUNS`, Session Logs. |
+To ensure consistent progress across multiple context windows, this project follows a two-agent harness.
 
-##2. 🧠 Agent Workflow Commands (Skills)**The agent must exclusively use these skills to manage environment setup and incremental progress.** Do not attempt manual file manipulation.
+### **A. Initializer Agent (Session 1)**
 
-| Skill Name | Purpose | Files Involved | Execution Phase |
-| --- | --- | --- | --- |
-| `finops-setup-initializer` | Initializes the 5 schemas and creates the **Harness Artifacts** (work plan and history files). | Creates `dbt_checkpoint.yaml`, `init.sh`, `claude-progress.txt`. | **Phase 1 (Initial Run)** |
-| `finops-feature-implementer` | Executes the single build/verify/persist cycle for the next pending model. | Reads/Writes `dbt_checkpoint.yaml` and `claude-progress.txt`. | **Phase 2 (Iterative Coding)** |
+The first session sets up the durable environment for all future work.
 
-##3. 💾 Long-Running Harness Rules & State ManagementThe long-running reliability depends on strict adherence to these rules, which are enforced by the skills' underlying Python scripts.
+* **Requirement:** Create a `feature_list.json` with detailed, atomic test cases (e.g., "Silver layer handles null emails", "Snowpark ML registers in Registry").
+* **Artifacts:** * `init.sh`: Script to set up the Snowflake/dbt environment.
+* `claude-progress.txt`: Persistent log of session-to-session progress.
+* **Initial Git Commit:** Baseline for all subsequent transformations.
 
-###3.1. Session Start-Up Routine (Getting Up to Speed)At the beginning of **every** coding session, the agent must ensure a clean working state before attempting new implementation:
 
-1. **Read History:** Read the latest entries from the local `claude-progress.txt` file.
-2. **Run Health Check:** Execute the local `./init.sh` script to verify Snowflake connectivity and basic dbt functionality.
-3. **Check Work Queue:** Read `dbt_checkpoint.yaml` to select **only one** pending task.
 
-###3.2. Incremental Progress & Clean StateThe agent must only work on **one feature at a time** (the model selected by the skill) and must leave the environment in a clean state (no half-finished features).
+### **B. Coding Agent (Sessions 2+)**
 
-* **Implementation:** Use the `snow dbt execute run` command for model building.
-* **Verification Gate:** Progress is only persisted if the model's dedicated `validation_query` (stored in the YAML) successfully runs against Snowflake.
-* **Persistence:** Update the `dbt_checkpoint.yaml` status to `completed` and append a summary to `claude-progress.txt` only after verification passes.
+Subsequent sessions make incremental progress and leave clear handoff artifacts.
 
-##4. 🚀 Final Agent DeploymentOnce the `dbt_checkpoint.yaml` shows all items as `completed`, the agent must package the final deliverables.
+* **Session Start:** Read `claude-progress.txt`, `feature_list.json`, and the last 20 `git log` entries to get up to speed.
+* **Focus:** Work on exactly **one feature** at a time to prevent context overflow.
+* **Session End:** Verify the feature with a test, update `feature_list.json` status to `passes: true`, and write a detailed git commit.
 
-* **Final Assets:** Deploy the Streamlit application for end-user monitoring.
-* **Cortex Agent Creation:** The final Cortex Agent must be created with the following tool integrations:
-* **Cortex Analyst:** Granted access to the `FRAUD_MODEL` schema.
-* **Cortex Search:** Integrated with the `GENAI_TOOLS.REG_DOC_SEARCH` service for RAG capabilities on regulatory documents.
+---
+
+## 4. Project Structure & Conventions
+
+```text
+/
+├── dbt_project/              # Core dbt project
+│   ├── models/
+│   │   ├── bronze/           # Raw source references
+│   │   ├── silver/           # Enriched SQL (using CORTEX functions)
+│   │   └── gold/             # Final consumption tables & Python ML models
+│   └── semantic_models/      # dbt Semantic Layer definitions
+├── .cortex/
+│   └── skills/               # Custom CLI agent skills
+├── feature_list.json         # REQUIRED: Long-running task list
+├── claude-progress.txt       # REQUIRED: Session handoff log
+└── init.sh                   # REQUIRED: Environment setup script
+
+```
+
+### **Coding Rules for AI Agents:**
+
+* **SQL:** Use `SNOWFLAKE.CORTEX.AI_SENTIMENT` for text enrichment in Silver models.
+* **Python:** Always use `snowflake.snowpark.functions` (aliased as `F`).
+* **ML:** Log all models to the **Snowflake Model Registry** using `snowflake.ml.modeling`.
+* **Naming:** Measures in Semantic YAML must use `camelCase`.
+
+---
+
+## 5. Phase-Specific Requirements
+
+### **Phase I: Ingestion (dbt + Sentinel)**
+
+* **Requirement:** Use Snowflake Data Classification to tag PII.
+* **Constraint:** All raw tables must include a `_LOAD_TIMESTAMP`.
+
+### **Phase II: Intelligence (Snowpark ML)**
+
+* **Requirement:** Model must output `is_churn` (Bool) and `churn_probability` (Float).
+* **Constraint:** Must be a dbt Python model materialized as a table.
+
+### **Phase III: Conversational Interface (Cortex AI)**
+
+* **Cortex Search:** Create a service on `@raw_landing/docs/` for manuals.
+* **Cortex Analyst:** Semantic YAML must include a **Verified Query Repository (VQR)**.
+
+---
+
+## 6. Deployment & Monitoring
+
+* **Initialize Pipeline:** `python autonomous_agent_demo.py --project-dir ./retail_churn`.
+* **Continue Session:** `cortex --continue` (Agent picks up from the last entry in `claude-progress.txt`).
+* **Validate:** `dbt build --select tag:retail_churn`.
+
+---
+
+## 7. Definition of Done (DoD)
+
+1. [ ] **Lineage:** Complete lineage from S3 to `PREDICT_CHURN` is visible in Snowsight.
+2. [ ] **Automation:** All features in `feature_list.json` are marked as `passes: true`.
+3. [ ] **Accuracy:** Cortex Analyst answers complex churn queries with >90% accuracy.
+

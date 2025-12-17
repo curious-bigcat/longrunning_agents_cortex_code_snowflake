@@ -1,0 +1,224 @@
+{
+  "project": "AI-Driven Retail 360 & Predictive Churn Platform",
+  "version": "1.0.0",
+  "last_updated": "2025-12-17",
+  "features": [
+    {
+      "id": "INIT-001",
+      "phase": "Phase 0: Initialization",
+      "feature": "Project structure created with dbt folders",
+      "test": "Directory structure matches: dbt_project/models/{bronze,silver,gold}, semantic_models",
+      "passes": true
+    },
+    {
+      "id": "INIT-002",
+      "phase": "Phase 0: Initialization",
+      "feature": "feature_list.json created with atomic test cases",
+      "test": "File exists with all phase requirements documented",
+      "passes": false
+    },
+    {
+      "id": "INIT-003",
+      "phase": "Phase 0: Initialization",
+      "feature": "init.sh environment setup script created",
+      "test": "Script creates Snowflake objects and configures dbt profile",
+      "passes": false
+    },
+    {
+      "id": "INIT-004",
+      "phase": "Phase 0: Initialization",
+      "feature": "claude-progress.txt session log initialized",
+      "test": "Log file exists with session template",
+      "passes": false
+    },
+    {
+      "id": "INIT-005",
+      "phase": "Phase 0: Initialization",
+      "feature": "dbt_project.yml configured",
+      "test": "Valid dbt project configuration with profile and model paths",
+      "passes": false
+    },
+    {
+      "id": "BRONZE-001",
+      "phase": "Phase I: Bronze Layer",
+      "feature": "Source definitions in sources.yml",
+      "test": "All sources defined with descriptions and _LOAD_TIMESTAMP column",
+      "passes": false
+    },
+    {
+      "id": "BRONZE-002",
+      "phase": "Phase I: Bronze Layer",
+      "feature": "Bronze customer model created",
+      "test": "SELECT * with _LOAD_TIMESTAMP, PII tags applied",
+      "passes": false
+    },
+    {
+      "id": "BRONZE-003",
+      "phase": "Phase I: Bronze Layer",
+      "feature": "Bronze transaction model created",
+      "test": "SELECT * with _LOAD_TIMESTAMP",
+      "passes": false
+    },
+    {
+      "id": "BRONZE-004",
+      "phase": "Phase I: Bronze Layer",
+      "feature": "Bronze product model created",
+      "test": "SELECT * with _LOAD_TIMESTAMP",
+      "passes": false
+    },
+    {
+      "id": "SILVER-001",
+      "phase": "Phase I: Silver Layer",
+      "feature": "Silver customers_enriched model",
+      "test": "Joins demographics, uses CORTEX.AI_SENTIMENT on feedback, handles nulls",
+      "passes": false
+    },
+    {
+      "id": "SILVER-002",
+      "phase": "Phase I: Silver Layer",
+      "feature": "Silver transactions_enriched model",
+      "test": "Calculates RFM scores, aggregates behavior metrics",
+      "passes": false
+    },
+    {
+      "id": "SILVER-003",
+      "phase": "Phase I: Silver Layer",
+      "feature": "Silver products_enriched model",
+      "test": "Product hierarchies and performance metrics",
+      "passes": false
+    },
+    {
+      "id": "GOLD-001",
+      "phase": "Phase II: Gold Layer",
+      "feature": "Gold dim_customers dimension table",
+      "test": "SCD Type 2 with complete customer profile",
+      "passes": false
+    },
+    {
+      "id": "GOLD-002",
+      "phase": "Phase II: Gold Layer",
+      "feature": "Gold fct_churn_features fact table",
+      "test": "Feature engineering with frequency, recency, monetary, sentiment",
+      "passes": false
+    },
+    {
+      "id": "ML-001",
+      "phase": "Phase II: ML Model",
+      "feature": "Snowpark ML churn model trained",
+      "test": "dbt Python model trains and materializes as table",
+      "passes": false
+    },
+    {
+      "id": "ML-002",
+      "phase": "Phase II: ML Model",
+      "feature": "Model logged to Snowflake Model Registry",
+      "test": "Model appears in registry with name 'retail_churn_predictor'",
+      "passes": false
+    },
+    {
+      "id": "ML-003",
+      "phase": "Phase II: ML Model",
+      "feature": "Model outputs is_churn and churn_probability",
+      "test": "Output table has BOOLEAN is_churn and FLOAT churn_probability columns",
+      "passes": false
+    },
+    {
+      "id": "SEARCH-001",
+      "phase": "Phase III: Cortex Search",
+      "feature": "Stage created for product manuals",
+      "test": "Stage @raw_landing/docs/ exists",
+      "passes": false
+    },
+    {
+      "id": "SEARCH-002",
+      "phase": "Phase III: Cortex Search",
+      "feature": "Cortex Search Service created",
+      "test": "Service 'product_manual_search' created and queryable",
+      "passes": false
+    },
+    {
+      "id": "ANALYST-001",
+      "phase": "Phase III: Cortex Analyst",
+      "feature": "Semantic YAML created with logical tables",
+      "test": "YAML defines customers, transactions, churn_predictions tables",
+      "passes": false
+    },
+    {
+      "id": "ANALYST-002",
+      "phase": "Phase III: Cortex Analyst",
+      "feature": "Semantic YAML includes VQR with 5+ queries",
+      "test": "verified_queries section has 5+ Q&A pairs",
+      "passes": false
+    },
+    {
+      "id": "ANALYST-003",
+      "phase": "Phase III: Cortex Analyst",
+      "feature": "Semantic YAML uses camelCase for measures",
+      "test": "All metrics follow camelCase naming convention",
+      "passes": false
+    },
+    {
+      "id": "ANALYST-004",
+      "phase": "Phase III: Cortex Analyst",
+      "feature": "Semantic YAML uploaded to stage",
+      "test": "File available at @semantic_models/retail_churn.yaml",
+      "passes": false
+    },
+    {
+      "id": "ANALYST-005",
+      "phase": "Phase III: Cortex Analyst",
+      "feature": "Cortex Analyst answers queries with >90% accuracy",
+      "test": "5+ test queries return correct results",
+      "passes": false
+    },
+    {
+      "id": "AGENT-001",
+      "phase": "Phase III: Cortex Agent",
+      "feature": "Cortex Agent created with SQL DDL",
+      "test": "Agent 'retail_360_agent' exists in database",
+      "passes": false
+    },
+    {
+      "id": "AGENT-002",
+      "phase": "Phase III: Cortex Agent",
+      "feature": "Agent configured with Analyst tool",
+      "test": "Agent has cortex_analyst_text_to_sql tool named 'churn_analyst'",
+      "passes": false
+    },
+    {
+      "id": "AGENT-003",
+      "phase": "Phase III: Cortex Agent",
+      "feature": "Agent configured with Search tool",
+      "test": "Agent has cortex_search tool named 'product_search'",
+      "passes": false
+    },
+    {
+      "id": "AGENT-004",
+      "phase": "Phase III: Cortex Agent",
+      "feature": "Agent orchestrates between tools",
+      "test": "Agent handles queries requiring both Search and Analyst",
+      "passes": false
+    },
+    {
+      "id": "LINEAGE-001",
+      "phase": "Phase IV: Validation",
+      "feature": "Complete lineage visible in Snowsight",
+      "test": "Can trace from source to PREDICT_CHURN in Snowsight UI",
+      "passes": false
+    },
+    {
+      "id": "DEPLOY-001",
+      "phase": "Phase IV: Deployment",
+      "feature": "dbt build executes successfully",
+      "test": "dbt build --select tag:retail_churn completes without errors",
+      "passes": false
+    },
+    {
+      "id": "DEPLOY-002",
+      "phase": "Phase IV: Deployment",
+      "feature": "All tests pass",
+      "test": "dbt test --select tag:retail_churn passes all tests",
+      "passes": false
+    }
+  ]
+}
