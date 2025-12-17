@@ -1,0 +1,100 @@
+version: 2
+
+sources:
+  - name: raw_data
+    description: Raw retail data landing tables
+    database: retail_analytics
+    schema: bronze
+    tables:
+      - name: raw_customers
+        description: Raw customer data with demographics and contact info
+        columns:
+          - name: customer_id
+            description: Unique customer identifier
+            tests:
+              - not_null
+              - unique
+          - name: email
+            description: Customer email address (may contain nulls)
+          - name: first_name
+            description: Customer first name
+          - name: last_name
+            description: Customer last name
+          - name: age
+            description: Customer age
+          - name: gender
+            description: Customer gender
+          - name: city
+            description: Customer city
+          - name: state
+            description: Customer state
+          - name: country
+            description: Customer country
+          - name: signup_date
+            description: Date customer signed up
+          - name: customer_feedback
+            description: Free-text customer feedback for sentiment analysis
+          - name: _load_timestamp
+            description: Timestamp when record was loaded
+            tests:
+              - not_null
+
+      - name: raw_transactions
+        description: Raw transaction records
+        columns:
+          - name: transaction_id
+            description: Unique transaction identifier
+            tests:
+              - not_null
+              - unique
+          - name: customer_id
+            description: Customer who made the transaction
+            tests:
+              - not_null
+          - name: product_id
+            description: Product purchased
+            tests:
+              - not_null
+          - name: transaction_date
+            description: Date of transaction
+            tests:
+              - not_null
+          - name: quantity
+            description: Quantity purchased
+          - name: unit_price
+            description: Price per unit
+          - name: total_amount
+            description: Total transaction amount
+          - name: payment_method
+            description: Payment method used
+          - name: _load_timestamp
+            description: Timestamp when record was loaded
+            tests:
+              - not_null
+
+      - name: raw_products
+        description: Raw product catalog
+        columns:
+          - name: product_id
+            description: Unique product identifier
+            tests:
+              - not_null
+              - unique
+          - name: product_name
+            description: Product name
+          - name: category
+            description: Product category
+          - name: subcategory
+            description: Product subcategory
+          - name: brand
+            description: Product brand
+          - name: cost
+            description: Product cost
+          - name: price
+            description: Product retail price
+          - name: description
+            description: Product description
+          - name: _load_timestamp
+            description: Timestamp when record was loaded
+            tests:
+              - not_null

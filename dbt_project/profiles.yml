@@ -1,8 +1,14 @@
 default:
-  target: dev
   outputs:
     dev:
       type: snowflake
-      connection_name: default
+      account: SFSEAPAC-BSURESH
+      user: bsuresh
+      authenticator: externalbrowser
+      database: RETAIL_ANALYTICS
+      warehouse: COMPUTE_WH
+      schema: bronze
+      role: ACCOUNTADMIN
       threads: 4
       client_session_keep_alive: False
+  target: dev

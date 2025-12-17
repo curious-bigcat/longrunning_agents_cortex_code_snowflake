@@ -10,17 +10,17 @@ echo ""
 echo "Step 1: Creating Snowflake databases and schemas..."
 
 snow sql -q "CREATE DATABASE IF NOT EXISTS RETAIL_ANALYTICS;"
-snow sql -q "USE DATABASE RETAIL_ANALYTICS;"
 
-snow sql -q "CREATE SCHEMA IF NOT EXISTS bronze COMMENT='Raw data layer with minimal transformations';"
-snow sql -q "CREATE SCHEMA IF NOT EXISTS silver COMMENT='Enriched data layer with Cortex AI sentiment';"
-snow sql -q "CREATE SCHEMA IF NOT EXISTS gold COMMENT='Final consumption layer with ML predictions';"
-snow sql -q "CREATE SCHEMA IF NOT EXISTS semantic_models COMMENT='Cortex Analyst semantic model definitions';"
+snow sql -q "CREATE SCHEMA IF NOT EXISTS RETAIL_ANALYTICS.bronze COMMENT='Raw data layer with minimal transformations';"
+snow sql -q "CREATE SCHEMA IF NOT EXISTS RETAIL_ANALYTICS.silver COMMENT='Enriched data layer with Cortex AI sentiment';"
+snow sql -q "CREATE SCHEMA IF NOT EXISTS RETAIL_ANALYTICS.gold COMMENT='Final consumption layer with ML predictions';"
+snow sql -q "CREATE SCHEMA IF NOT EXISTS RETAIL_ANALYTICS.semantic_models COMMENT='Cortex Analyst semantic model definitions';"
 
 echo ""
 echo "Step 2: Creating stages for data ingestion..."
 
-snow sql -q "CREATE STAGE IF NOT EXISTS raw_landing COMMENT='Landing zone for raw files and product manuals';"
+snow sql -q "USE DATABASE RETAIL_ANALYTICS;"
+snow sql -q "CREATE STAGE IF NOT EXISTS RETAIL_ANALYTICS.bronze.raw_landing COMMENT='Landing zone for raw files and product manuals';"
 
 echo ""
 echo "Step 3: Creating warehouse for compute..."
