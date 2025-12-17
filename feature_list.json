@@ -71,21 +71,21 @@
       "phase": "Phase I: Silver Layer",
       "feature": "Silver customers_enriched model",
       "test": "Joins demographics, uses CORTEX.AI_SENTIMENT on feedback, handles nulls",
-      "passes": false
+      "passes": true
     },
     {
       "id": "SILVER-002",
       "phase": "Phase I: Silver Layer",
       "feature": "Silver transactions_enriched model",
       "test": "Calculates RFM scores, aggregates behavior metrics",
-      "passes": false
+      "passes": true
     },
     {
       "id": "SILVER-003",
       "phase": "Phase I: Silver Layer",
       "feature": "Silver products_enriched model",
       "test": "Product hierarchies and performance metrics",
-      "passes": false
+      "passes": true
     },
     {
       "id": "GOLD-001",
