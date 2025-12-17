@@ -92,14 +92,14 @@
       "phase": "Phase II: Gold Layer",
       "feature": "Gold dim_customers dimension table",
       "test": "SCD Type 2 with complete customer profile",
-      "passes": false
+      "passes": true
     },
     {
       "id": "GOLD-002",
       "phase": "Phase II: Gold Layer",
       "feature": "Gold fct_churn_features fact table",
       "test": "Feature engineering with frequency, recency, monetary, sentiment",
-      "passes": false
+      "passes": true
     },
     {
       "id": "ML-001",

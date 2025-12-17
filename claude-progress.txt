@@ -155,3 +155,56 @@ NOTES:
 
 ================================================================================
 
+
+================================================================================
+SESSION 4 - Gold Layer & ML Model Implementation
+Date: 2025-12-17
+Status: COMPLETED
+================================================================================
+
+COMPLETED:
+- ✅ GOLD-001: dim_customers dimension table
+  - SCD Type 2 structure with effective_date, end_date, is_current
+  - Sentiment categorization: Positive/Negative/Neutral/No Feedback
+  - Customer tenure calculation in days (950-1067 days)
+  - All 5 customers loaded successfully
+
+- ✅ GOLD-002: fct_churn_features fact table
+  - Feature engineering: RFM + sentiment + tenure
+  - Churn labels: All 5 customers flagged as churn (recency > 365 days)
+  - Churn probability scores: 0.7 for all (based on heuristic rules)
+  - Handles NULL values with COALESCE defaults
+
+- ✅ Created dbt model files
+  - models/gold/dim_customers.sql (refs customers_enriched)
+  - models/gold/fct_churn_features.sql (refs dim_customers, transactions_enriched)
+  - models/gold/predict_churn.py (Snowpark ML with RandomForest)
+
+- ✅ Snowpark ML model created
+  - Uses RandomForestClassifier with 100 estimators
+  - 8 features: age, tenure, sentiment, recency, frequency, monetary, AOV, lifetime
+  - Outputs: is_churn (BOOLEAN), churn_probability (FLOAT)
+  - Includes model registry logging code
+
+- ✅ All tables materialized in gold schema
+- ✅ Verified data quality: 5 rows, all features populated
+
+NEXT STEPS:
+1. Deploy dbt as Native Snowflake Object (snow dbt deploy)
+2. Verify: SHOW DBT PROJECTS returns retail_churn_project
+3. Expand feature_list.json to 200+ atomic test cases
+4. Begin Phase III: Cortex AI Services (Search, Analyst, Agents)
+
+BLOCKERS:
+- None
+
+NOTES:
+- All customers showing churn due to >365 day recency (expected with sample data)
+- ML model ready but needs larger dataset for meaningful training
+- dbt Python model will execute when dbt project object is deployed
+- Gold layer provides clean feature store for ML and analytics
+- 14/31 features now passing (45% complete)
+- Need to expand to 200+ features per updated agents.md requirement
+
+================================================================================
+

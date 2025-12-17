@@ -1,107 +1,85 @@
-` - AI-Driven Retail 360 & Predictive Churn Platform
+AI-Driven Retail 360 & Predictive Churn Platform
+1. Project Context
+Domain: Retail Analytics & Customer Experience.
 
-## 1. Project Context
+Goal: Build an end-to-end pipeline from raw data to a conversational Cortex Agent.
 
-* **Domain:** Retail Analytics & Customer Experience.
-* **Goal:** Build an end-to-end pipeline from raw data to a conversational **Cortex Agent**.
-* **Stakeholders:** Business Executives (Consumption), Data Engineers (Pipeline).
+Stakeholders: Business Executives (Consumption), Data Engineers (Pipeline).
 
-## 2. Tech Stack & Requirements
+2. Tech Stack & Requirements
+Data Platform: Snowflake (Standard Edition or higher).
 
-* **Data Platform:** Snowflake (Standard Edition or higher).
-* **Transformation:** **dbt Core/Cloud** for SQL; **Snowpark Python** for ML.
-* **Machine Learning:** **Snowpark ML** (Modeling & Registry).
-* **AI Services:** * **Cortex Analyst:** Structured Text-to-SQL (via Semantic YAML).
-* **Cortex Search:** Unstructured RAG for product manuals.
-* **Cortex Agents:** Orchestration layer for multi-tool queries.
+Transformation: dbt Projects on Snowflake (Native Objects).
 
+Machine Learning: Snowpark ML (Modeling & Registry).
 
-* **Orchestration:** **Cortex Code CLI** for development and deployment.
+AI Services: Cortex Analyst, Cortex Search, and Cortex Agents.
 
----
+Orchestration: Cortex Code CLI + Snowflake CLI (snow dbt deploy).
 
-## 3. Long-Running Agent Pattern
+3. Long-Running Agent Pattern
+This project follows a discrete session strategy to bridge context gaps across hours or days.
 
-To ensure consistent progress across multiple context windows, this project follows a two-agent harness.
+A. Initializer Agent (Session 1)
+The first session builds the "harness" for the lifecycle.
 
-### **A. Initializer Agent (Session 1)**
+Requirement: Create feature_list.json with 200+ atomic test cases (e.g., "dbt Project Object created", "Snowpark ML versioned in Registry").
 
-The first session sets up the durable environment for all future work.
+Artifacts: init.sh (env setup), claude-progress.txt (handoff log), and Initial Git Commit.
 
-* **Requirement:** Create a `feature_list.json` with detailed, atomic test cases (e.g., "Silver layer handles null emails", "Snowpark ML registers in Registry").
-* **Artifacts:** * `init.sh`: Script to set up the Snowflake/dbt environment.
-* `claude-progress.txt`: Persistent log of session-to-session progress.
-* **Initial Git Commit:** Baseline for all subsequent transformations.
+B. Coding Agent (Sessions 2+)
+Session Start: Read claude-progress.txt, feature_list.json, and git log.
 
+One-Feature Rule: Implement exactly one feature, verify it, update JSON to passes: true, and commit.
 
+4. dbt Project Object Deployment Strategy
+Unlike traditional dbt Core, we will deploy dbt as a Native Snowflake Object.
 
-### **B. Coding Agent (Sessions 2+)**
+Project Requirements:
+profiles.yml: Must define the database, role, schema, and type.
 
-Subsequent sessions make incremental progress and leave clear handoff artifacts.
+Schema Pre-requisite: The target schema defined in profiles.yml must exist before the project object is created.
 
-* **Session Start:** Read `claude-progress.txt`, `feature_list.json`, and the last 20 `git log` entries to get up to speed.
-* **Focus:** Work on exactly **one feature** at a time to prevent context overflow.
-* **Session End:** Verify the feature with a test, update `feature_list.json` status to `passes: true`, and write a detailed git commit.
+Deployment Commands:
+Agents should prioritize the Snowflake CLI for deployment:
 
----
+Initial Deploy: snow dbt deploy retail_churn_project --source ./dbt_project.
 
-## 4. Project Structure & Conventions
+Update/New Version: snow dbt deploy retail_churn_project --force (Creates an incremental VERSION$n object).
 
-```text
+Scheduling: Use SQL to create a task to run the dbt project object on a schedule.
+
+5. Project Structure & Conventions
+Plaintext
+
 /
 ├── dbt_project/              # Core dbt project
-│   ├── models/
-│   │   ├── bronze/           # Raw source references
-│   │   ├── silver/           # Enriched SQL (using CORTEX functions)
-│   │   └── gold/             # Final consumption tables & Python ML models
-│   └── semantic_models/      # dbt Semantic Layer definitions
-├── .cortex/
-│   └── skills/               # Custom CLI agent skills
-├── feature_list.json         # REQUIRED: Long-running task list
-├── claude-progress.txt       # REQUIRED: Session handoff log
-└── init.sh                   # REQUIRED: Environment setup script
+│   ├── dbt_project.yml       # Specifies connection profile
+│   ├── profiles.yml          # Connection definitions for Snowflake
+│   ├── models/ {bronze, silver, gold}
+│   └── semantic_models/      # YAML for Cortex Analyst
+├── feature_list.json         # Master test checklist
+├── claude-progress.txt       # Session-to-session progress log
+└── init.sh                   # Creates DB/Schemas and Git stages
+6. Phase-Specific Requirements
+Phase I: Ingestion & dbt Scaffolding
+Requirement: Identify PII and ensure all raw tables have _LOAD_TIMESTAMP.
 
-```
+Deployment: Create the DBT PROJECT object in the BRONZE schema using snow dbt deploy.
 
-### **Coding Rules for AI Agents:**
+Phase II: Intelligence (Snowpark ML)
+Requirement: Train model to output is_churn and churn_probability.
 
-* **SQL:** Use `SNOWFLAKE.CORTEX.AI_SENTIMENT` for text enrichment in Silver models.
-* **Python:** Always use `snowflake.snowpark.functions` (aliased as `F`).
-* **ML:** Log all models to the **Snowflake Model Registry** using `snowflake.ml.modeling`.
-* **Naming:** Measures in Semantic YAML must use `camelCase`.
+Constraint: All ML logic must be encapsulated in a dbt Python model within the dbt project object.
 
----
+Phase III: Conversational Interface (Cortex AI)
+Cortex Search: Create service on @raw_landing/docs/ focusing on CONTENT.
 
-## 5. Phase-Specific Requirements
+Cortex Analyst: Map the dbt project's Gold layer into a Semantic YAML with a VQR.
 
-### **Phase I: Ingestion (dbt + Sentinel)**
+7. Definition of Done (DoD)
+[ ] dbt Object: SHOW DBT PROJECTS confirms the object exists and is versioned.
 
-* **Requirement:** Use Snowflake Data Classification to tag PII.
-* **Constraint:** All raw tables must include a `_LOAD_TIMESTAMP`.
+[ ] Lineage: Complete flow from S3 to PREDICT_CHURN is visible in Snowsight.
 
-### **Phase II: Intelligence (Snowpark ML)**
-
-* **Requirement:** Model must output `is_churn` (Bool) and `churn_probability` (Float).
-* **Constraint:** Must be a dbt Python model materialized as a table.
-
-### **Phase III: Conversational Interface (Cortex AI)**
-
-* **Cortex Search:** Create a service on `@raw_landing/docs/` for manuals.
-* **Cortex Analyst:** Semantic YAML must include a **Verified Query Repository (VQR)**.
-
----
-
-## 6. Deployment & Monitoring
-
-* **Initialize Pipeline:** `python autonomous_agent_demo.py --project-dir ./retail_churn`.
-* **Continue Session:** `cortex --continue` (Agent picks up from the last entry in `claude-progress.txt`).
-* **Validate:** `dbt build --select tag:retail_churn`.
-
----
-
-## 7. Definition of Done (DoD)
-
-1. [ ] **Lineage:** Complete lineage from S3 to `PREDICT_CHURN` is visible in Snowsight.
-2. [ ] **Automation:** All features in `feature_list.json` are marked as `passes: true`.
-3. [ ] **Accuracy:** Cortex Analyst answers complex churn queries with >90% accuracy.
-
+[ ] Automation: All feature_list.json items are marked passes: true.
