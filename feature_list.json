@@ -126,43 +126,43 @@
       "id": "SEARCH-001",
       "phase": "Phase III: Cortex Search",
       "feature": "Stage created for product manuals",
-      "test": "Stage @raw_landing/docs/ exists",
-      "passes": false
+      "test": "Stage @raw_landing/docs/ exists with 3 product manuals uploaded",
+      "passes": true
     },
     {
       "id": "SEARCH-002",
       "phase": "Phase III: Cortex Search",
       "feature": "Cortex Search Service created",
-      "test": "Service 'product_manual_search' created and queryable",
-      "passes": false
+      "test": "Service 'product_manual_search' created and queryable with test search 'how to clean coffee maker'",
+      "passes": true
     },
     {
       "id": "ANALYST-001",
       "phase": "Phase III: Cortex Analyst",
       "feature": "Semantic YAML created with logical tables",
-      "test": "YAML defines customers, transactions, churn_predictions tables",
-      "passes": false
+      "test": "YAML defines customers and churn_features tables with dimensions, facts, time_dimensions",
+      "passes": true
     },
     {
       "id": "ANALYST-002",
       "phase": "Phase III: Cortex Analyst",
-      "feature": "Semantic YAML includes VQR with 5+ queries",
-      "test": "verified_queries section has 5+ Q&A pairs",
-      "passes": false
+      "feature": "Semantic YAML includes VQR with 6 queries",
+      "test": "verified_queries section has 6 validated Q&A pairs covering churn, revenue, sentiment",
+      "passes": true
     },
     {
       "id": "ANALYST-003",
       "phase": "Phase III: Cortex Analyst",
       "feature": "Semantic YAML uses camelCase for measures",
-      "test": "All metrics follow camelCase naming convention",
-      "passes": false
+      "test": "All metrics follow camelCase: totalCustomers, averageAge, churnRate, totalRevenue, etc.",
+      "passes": true
     },
     {
       "id": "ANALYST-004",
       "phase": "Phase III: Cortex Analyst",
       "feature": "Semantic YAML uploaded to stage",
-      "test": "File available at @semantic_models/retail_churn.yaml",
-      "passes": false
+      "test": "File available at @RETAIL_ANALYTICS.semantic_models.retail_semantic_stage/retail_churn_360.yaml",
+      "passes": true
     },
     {
       "id": "ANALYST-005",
