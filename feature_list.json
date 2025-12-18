@@ -131,28 +131,28 @@
       "id": "BRONZE-002",
       "category": "bronze_layer",
       "description": "Create RAW_ORDERS table with _LOAD_TIMESTAMP",
-      "passes": false,
+      "passes": true,
       "sql_validation": "DESC TABLE RETAIL360_RAW.LANDING.RAW_ORDERS"
     },
     {
       "id": "BRONZE-003",
       "category": "bronze_layer",
       "description": "Create RAW_ORDER_ITEMS table with _LOAD_TIMESTAMP",
-      "passes": false,
+      "passes": true,
       "sql_validation": "DESC TABLE RETAIL360_RAW.LANDING.RAW_ORDER_ITEMS"
     },
     {
       "id": "BRONZE-004",
       "category": "bronze_layer",
       "description": "Create RAW_PRODUCTS table with _LOAD_TIMESTAMP",
-      "passes": false,
+      "passes": true,
       "sql_validation": "DESC TABLE RETAIL360_RAW.LANDING.RAW_PRODUCTS"
     },
     {
       "id": "BRONZE-005",
       "category": "bronze_layer",
       "description": "Create RAW_TRANSACTIONS table with _LOAD_TIMESTAMP",
-      "passes": false,
+      "passes": true,
       "sql_validation": "DESC TABLE RETAIL360_RAW.LANDING.RAW_TRANSACTIONS"
     },
     {
