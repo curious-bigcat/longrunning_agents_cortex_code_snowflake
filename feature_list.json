@@ -124,7 +124,7 @@
       "id": "BRONZE-001",
       "category": "bronze_layer",
       "description": "Create RAW_CUSTOMERS table with _LOAD_TIMESTAMP",
-      "passes": false,
+      "passes": true,
       "sql_validation": "DESC TABLE RETAIL360_RAW.LANDING.RAW_CUSTOMERS"
     },
     {
