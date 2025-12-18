@@ -733,7 +733,7 @@
       "id": "GOLD-028",
       "category": "gold_layer",
       "description": "Create order frequency metrics",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SELECT AVG(AVG_DAYS_BETWEEN_ORDERS) FROM RETAIL360_GOLD.ANALYTICS.CUSTOMER_360"
     },
     {
