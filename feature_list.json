@@ -1076,7 +1076,7 @@
       "id": "CS-002",
       "category": "cortex_search",
       "description": "Upload documents to @RETAIL360_RAW.LANDING.DOCS stage",
-      "passes": false,
+      "passes": true,
       "sql_validation": "LIST @RETAIL360_RAW.LANDING.DOCS/"
     },
     {
