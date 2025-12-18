@@ -768,7 +768,7 @@
       "id": "GOLD-033",
       "category": "gold_layer",
       "description": "Create customer acquisition metrics",
-      "passes": false,
+      "passes": true,
       "sql_validation": "DESC VIEW RETAIL360_GOLD.ANALYTICS.CUSTOMER_ACQUISITION_METRICS"
     },
     {
