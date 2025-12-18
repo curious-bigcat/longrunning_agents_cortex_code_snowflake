@@ -740,7 +740,7 @@
       "id": "GOLD-029",
       "category": "gold_layer",
       "description": "Create return rate calculation per customer",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SELECT AVG(RETURN_RATE) FROM RETAIL360_GOLD.ANALYTICS.CUSTOMER_360"
     },
     {
