@@ -565,35 +565,35 @@
       "id": "GOLD-004",
       "category": "gold_layer",
       "description": "Calculate customer lifetime value (CLV) in CUSTOMER_360",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SELECT AVG(CUSTOMER_LIFETIME_VALUE) FROM RETAIL360_GOLD.ANALYTICS.CUSTOMER_360"
     },
     {
       "id": "GOLD-005",
       "category": "gold_layer",
       "description": "Add days_since_last_purchase metric",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SELECT MAX(DAYS_SINCE_LAST_PURCHASE) FROM RETAIL360_GOLD.ANALYTICS.CUSTOMER_360"
     },
     {
       "id": "GOLD-006",
       "category": "gold_layer",
       "description": "Add total_orders metric to CUSTOMER_360",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SELECT AVG(TOTAL_ORDERS) FROM RETAIL360_GOLD.ANALYTICS.CUSTOMER_360"
     },
     {
       "id": "GOLD-007",
       "category": "gold_layer",
       "description": "Add average_order_value metric",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SELECT AVG(AVERAGE_ORDER_VALUE) FROM RETAIL360_GOLD.ANALYTICS.CUSTOMER_360"
     },
     {
       "id": "GOLD-008",
       "category": "gold_layer",
       "description": "Add customer_segment classification",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SELECT DISTINCT CUSTOMER_SEGMENT FROM RETAIL360_GOLD.ANALYTICS.CUSTOMER_360"
     },
     {
