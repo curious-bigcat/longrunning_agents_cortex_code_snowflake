@@ -600,21 +600,21 @@
       "id": "GOLD-009",
       "category": "gold_layer",
       "description": "Create SALES_SUMMARY aggregation view/table",
-      "passes": false,
+      "passes": true,
       "sql_validation": "DESC VIEW RETAIL360_GOLD.ANALYTICS.SALES_SUMMARY"
     },
     {
       "id": "GOLD-010",
       "category": "gold_layer",
       "description": "Create PRODUCT_PERFORMANCE view with sales metrics",
-      "passes": false,
+      "passes": true,
       "sql_validation": "DESC VIEW RETAIL360_GOLD.ANALYTICS.PRODUCT_PERFORMANCE"
     },
     {
       "id": "GOLD-011",
       "category": "gold_layer",
       "description": "Create REVENUE_TIMESERIES view for trend analysis",
-      "passes": false,
+      "passes": true,
       "sql_validation": "DESC VIEW RETAIL360_GOLD.ANALYTICS.REVENUE_TIMESERIES"
     },
     {
