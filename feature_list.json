@@ -831,14 +831,14 @@
       "id": "ML-002",
       "category": "ml_pipeline",
       "description": "Create ML_FEATURES table/view with all customer features",
-      "passes": false,
+      "passes": true,
       "sql_validation": "DESC VIEW RETAIL360_GOLD.ML_FEATURES.CUSTOMER_FEATURES"
     },
     {
       "id": "ML-003",
       "category": "ml_pipeline",
       "description": "Add historical churn labels to training data",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SELECT COUNT(*) FROM RETAIL360_GOLD.ML_FEATURES.CUSTOMER_FEATURES WHERE IS_CHURNED IS NOT NULL"
     },
     {
