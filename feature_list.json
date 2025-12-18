@@ -159,140 +159,140 @@
       "id": "BRONZE-006",
       "category": "bronze_layer",
       "description": "Tag PII columns in RAW_CUSTOMERS (email, phone, address)",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SHOW TAGS IN SCHEMA RETAIL360_RAW.LANDING"
     },
     {
       "id": "BRONZE-007",
       "category": "bronze_layer",
       "description": "Create PII tag definition",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SHOW TAGS LIKE 'PII'"
     },
     {
       "id": "BRONZE-008",
       "category": "bronze_layer",
       "description": "Apply PII tags to customer email column",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SELECT SYSTEM$GET_TAG('PII', 'RETAIL360_RAW.LANDING.RAW_CUSTOMERS.EMAIL', 'COLUMN')"
     },
     {
       "id": "BRONZE-009",
       "category": "bronze_layer",
       "description": "Apply PII tags to customer phone column",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SELECT SYSTEM$GET_TAG('PII', 'RETAIL360_RAW.LANDING.RAW_CUSTOMERS.PHONE', 'COLUMN')"
     },
     {
       "id": "BRONZE-010",
       "category": "bronze_layer",
       "description": "Apply PII tags to customer address column",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SELECT SYSTEM$GET_TAG('PII', 'RETAIL360_RAW.LANDING.RAW_CUSTOMERS.ADDRESS', 'COLUMN')"
     },
     {
       "id": "BRONZE-011",
       "category": "bronze_layer",
       "description": "Create STREAM on RAW_CUSTOMERS for CDC",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SHOW STREAMS IN RETAIL360_RAW.LANDING"
     },
     {
       "id": "BRONZE-012",
       "category": "bronze_layer",
       "description": "Create STREAM on RAW_ORDERS for CDC",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SHOW STREAMS LIKE 'RAW_ORDERS_STREAM'"
     },
     {
       "id": "BRONZE-013",
       "category": "bronze_layer",
       "description": "Create STREAM on RAW_ORDER_ITEMS for CDC",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SHOW STREAMS LIKE 'RAW_ORDER_ITEMS_STREAM'"
     },
     {
       "id": "BRONZE-014",
       "category": "bronze_layer",
       "description": "Create STREAM on RAW_PRODUCTS for CDC",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SHOW STREAMS LIKE 'RAW_PRODUCTS_STREAM'"
     },
     {
       "id": "BRONZE-015",
       "category": "bronze_layer",
       "description": "Create STREAM on RAW_TRANSACTIONS for CDC",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SHOW STREAMS LIKE 'RAW_TRANSACTIONS_STREAM'"
     },
     {
       "id": "BRONZE-016",
       "category": "bronze_layer",
       "description": "Verify all Bronze tables have _LOAD_TIMESTAMP column",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SELECT COUNT(*) FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA='LANDING' AND COLUMN_NAME='_LOAD_TIMESTAMP'"
     },
     {
       "id": "BRONZE-017",
       "category": "bronze_layer",
       "description": "Create sample data load procedure for RAW_CUSTOMERS",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SHOW PROCEDURES LIKE 'LOAD_RAW_CUSTOMERS'"
     },
     {
       "id": "BRONZE-018",
       "category": "bronze_layer",
       "description": "Create sample data load procedure for RAW_ORDERS",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SHOW PROCEDURES LIKE 'LOAD_RAW_ORDERS'"
     },
     {
       "id": "BRONZE-019",
       "category": "bronze_layer",
       "description": "Create sample data load procedure for RAW_PRODUCTS",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SHOW PROCEDURES LIKE 'LOAD_RAW_PRODUCTS'"
     },
     {
       "id": "BRONZE-020",
       "category": "bronze_layer",
       "description": "Load sample customer data (1000+ records)",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SELECT COUNT(*) >= 1000 FROM RETAIL360_RAW.LANDING.RAW_CUSTOMERS"
     },
     {
       "id": "BRONZE-021",
       "category": "bronze_layer",
       "description": "Load sample orders data (5000+ records)",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SELECT COUNT(*) >= 5000 FROM RETAIL360_RAW.LANDING.RAW_ORDERS"
     },
     {
       "id": "BRONZE-022",
       "category": "bronze_layer",
       "description": "Load sample products data (500+ records)",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SELECT COUNT(*) >= 500 FROM RETAIL360_RAW.LANDING.RAW_PRODUCTS"
     },
     {
       "id": "BRONZE-023",
       "category": "bronze_layer",
       "description": "Verify Bronze streams are capturing changes",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SHOW STREAMS IN RETAIL360_RAW.LANDING"
     },
     {
       "id": "BRONZE-024",
       "category": "bronze_layer",
       "description": "Test stream data capture with INSERT operation",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SELECT COUNT(*) FROM RETAIL360_RAW.LANDING.RAW_CUSTOMERS_STREAM"
     },
     {
       "id": "BRONZE-025",
       "category": "bronze_layer",
       "description": "Verify all Bronze layer DDL and data loaded successfully",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SELECT COUNT(*) FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_SCHEMA='LANDING'"
     },
     {

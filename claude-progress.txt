@@ -89,7 +89,7 @@ Build project harness and infrastructure for long-running agent pattern.
 | Category | Total | Completed | Pending |
 |----------|-------|-----------|---------|
 | Infrastructure | 15 | 15 | 0 |
-| Bronze Layer | 25 | 0 | 25 |
+| Bronze Layer | 25 | 25 | 0 |
 | Silver Layer | 35 | 0 | 35 |
 | Gold Layer | 40 | 0 | 40 |
 | ML Pipeline | 35 | 0 | 35 |
@@ -97,7 +97,7 @@ Build project harness and infrastructure for long-running agent pattern.
 | Cortex Analyst | 20 | 0 | 20 |
 | Cortex Agent | 15 | 0 | 15 |
 | Orchestration | 6 | 0 | 6 |
-| **TOTAL** | **206** | **15** | **191** |
+| **TOTAL** | **206** | **40** | **166** |
 
 ---
 
