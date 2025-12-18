@@ -719,7 +719,7 @@
       "id": "GOLD-026",
       "category": "gold_layer",
       "description": "Calculate churn risk indicators (pre-ML)",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SELECT COUNT(*) FROM RETAIL360_GOLD.ANALYTICS.CUSTOMER_360 WHERE DAYS_SINCE_LAST_PURCHASE > 90"
     },
     {
