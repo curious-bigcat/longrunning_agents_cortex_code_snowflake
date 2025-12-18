@@ -761,7 +761,7 @@
       "id": "GOLD-032",
       "category": "gold_layer",
       "description": "Create seasonal sales trends view",
-      "passes": false,
+      "passes": true,
       "sql_validation": "DESC VIEW RETAIL360_GOLD.ANALYTICS.SEASONAL_TRENDS"
     },
     {
