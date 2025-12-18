@@ -1083,7 +1083,7 @@
       "id": "CS-003",
       "category": "cortex_search",
       "description": "Create source table for Cortex Search (if needed)",
-      "passes": false,
+      "passes": true,
       "sql_validation": "DESC TABLE RETAIL360_RAW.LANDING.PRODUCT_DOCS"
     },
     {
