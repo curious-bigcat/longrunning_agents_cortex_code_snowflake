@@ -1,232 +1,1496 @@
 {
   "project": "AI-Driven Retail 360 & Predictive Churn Platform",
-  "version": "1.0.0",
-  "last_updated": "2025-12-17",
+  "version": "1.0",
+  "created": "2025-12-18",
+  "total_features": 206,
+  "categories": {
+    "infrastructure": 15,
+    "bronze_layer": 25,
+    "silver_layer": 35,
+    "gold_layer": 40,
+    "ml_pipeline": 35,
+    "cortex_search": 15,
+    "cortex_analyst": 20,
+    "cortex_agent": 15,
+    "orchestration": 6
+  },
   "features": [
     {
-      "id": "INIT-001",
-      "phase": "Phase 0: Initialization",
-      "feature": "Project structure created with dbt folders",
-      "test": "Directory structure matches: dbt_project/models/{bronze,silver,gold}, semantic_models",
-      "passes": true
+      "id": "INFRA-001",
+      "category": "infrastructure",
+      "description": "Create RETAIL360_RAW database",
+      "passes": false,
+      "sql_validation": "SHOW DATABASES LIKE 'RETAIL360_RAW'"
     },
     {
-      "id": "INIT-002",
-      "phase": "Phase 0: Initialization",
-      "feature": "feature_list.json created with atomic test cases",
-      "test": "File exists with all phase requirements documented",
-      "passes": true
+      "id": "INFRA-002",
+      "category": "infrastructure",
+      "description": "Create RETAIL360_RAW.LANDING schema",
+      "passes": false,
+      "sql_validation": "SHOW SCHEMAS IN DATABASE RETAIL360_RAW"
     },
     {
-      "id": "INIT-003",
-      "phase": "Phase 0: Initialization",
-      "feature": "init.sh environment setup script created",
-      "test": "Script creates Snowflake objects and configures dbt profile",
-      "passes": true
+      "id": "INFRA-003",
+      "category": "infrastructure",
+      "description": "Create RETAIL360_SILVER database",
+      "passes": false,
+      "sql_validation": "SHOW DATABASES LIKE 'RETAIL360_SILVER'"
     },
     {
-      "id": "INIT-004",
-      "phase": "Phase 0: Initialization",
-      "feature": "claude-progress.txt session log initialized",
-      "test": "Log file exists with session template",
-      "passes": true
+      "id": "INFRA-004",
+      "category": "infrastructure",
+      "description": "Create RETAIL360_GOLD database",
+      "passes": false,
+      "sql_validation": "SHOW DATABASES LIKE 'RETAIL360_GOLD'"
     },
     {
-      "id": "INIT-005",
-      "phase": "Phase 0: Initialization",
-      "feature": "dbt_project.yml configured",
-      "test": "Valid dbt project configuration with profile and model paths",
-      "passes": true
+      "id": "INFRA-005",
+      "category": "infrastructure",
+      "description": "Create RETAIL360_ML database for ML models",
+      "passes": false,
+      "sql_validation": "SHOW DATABASES LIKE 'RETAIL360_ML'"
+    },
+    {
+      "id": "INFRA-006",
+      "category": "infrastructure",
+      "description": "Create RETAIL360_ML.MODELS schema",
+      "passes": false,
+      "sql_validation": "SHOW SCHEMAS IN DATABASE RETAIL360_ML"
+    },
+    {
+      "id": "INFRA-007",
+      "category": "infrastructure",
+      "description": "Create RETAIL360_GOLD.ANALYTICS schema",
+      "passes": false,
+      "sql_validation": "SHOW SCHEMAS IN DATABASE RETAIL360_GOLD"
+    },
+    {
+      "id": "INFRA-008",
+      "category": "infrastructure",
+      "description": "Create RETAIL360_GOLD.ML_FEATURES schema",
+      "passes": false,
+      "sql_validation": "SHOW SCHEMAS IN DATABASE RETAIL360_GOLD"
+    },
+    {
+      "id": "INFRA-009",
+      "category": "infrastructure",
+      "description": "Create stage @RETAIL360_RAW.LANDING.DOCS for documents",
+      "passes": false,
+      "sql_validation": "SHOW STAGES IN RETAIL360_RAW.LANDING"
+    },
+    {
+      "id": "INFRA-010",
+      "category": "infrastructure",
+      "description": "Create stage @RETAIL360_RAW.LANDING.CODE_STAGE for Python code",
+      "passes": false,
+      "sql_validation": "SHOW STAGES IN RETAIL360_RAW.LANDING"
+    },
+    {
+      "id": "INFRA-011",
+      "category": "infrastructure",
+      "description": "Create stage @RETAIL360_GOLD.ANALYTICS.SEMANTIC_MODELS",
+      "passes": false,
+      "sql_validation": "SHOW STAGES IN RETAIL360_GOLD.ANALYTICS"
+    },
+    {
+      "id": "INFRA-012",
+      "category": "infrastructure",
+      "description": "Create COMPUTE_WH warehouse (if not exists)",
+      "passes": false,
+      "sql_validation": "SHOW WAREHOUSES LIKE 'COMPUTE_WH'"
+    },
+    {
+      "id": "INFRA-013",
+      "category": "infrastructure",
+      "description": "Create ANALYTICS_WH warehouse for analytics workloads",
+      "passes": false,
+      "sql_validation": "SHOW WAREHOUSES LIKE 'ANALYTICS_WH'"
+    },
+    {
+      "id": "INFRA-014",
+      "category": "infrastructure",
+      "description": "Create ML_WH warehouse for ML training",
+      "passes": false,
+      "sql_validation": "SHOW WAREHOUSES LIKE 'ML_WH'"
+    },
+    {
+      "id": "INFRA-015",
+      "category": "infrastructure",
+      "description": "Verify all databases, schemas, stages, and warehouses are accessible",
+      "passes": false,
+      "sql_validation": "USE WAREHOUSE COMPUTE_WH; USE DATABASE RETAIL360_RAW;"
     },
     {
       "id": "BRONZE-001",
-      "phase": "Phase I: Bronze Layer",
-      "feature": "Source definitions in sources.yml",
-      "test": "All sources defined with descriptions and _LOAD_TIMESTAMP column",
-      "passes": true
+      "category": "bronze_layer",
+      "description": "Create RAW_CUSTOMERS table with _LOAD_TIMESTAMP",
+      "passes": false,
+      "sql_validation": "DESC TABLE RETAIL360_RAW.LANDING.RAW_CUSTOMERS"
     },
     {
       "id": "BRONZE-002",
-      "phase": "Phase I: Bronze Layer",
-      "feature": "Bronze customer model created",
-      "test": "SELECT * with _LOAD_TIMESTAMP, PII tags applied",
-      "passes": true
+      "category": "bronze_layer",
+      "description": "Create RAW_ORDERS table with _LOAD_TIMESTAMP",
+      "passes": false,
+      "sql_validation": "DESC TABLE RETAIL360_RAW.LANDING.RAW_ORDERS"
     },
     {
       "id": "BRONZE-003",
-      "phase": "Phase I: Bronze Layer",
-      "feature": "Bronze transaction model created",
-      "test": "SELECT * with _LOAD_TIMESTAMP",
-      "passes": true
+      "category": "bronze_layer",
+      "description": "Create RAW_ORDER_ITEMS table with _LOAD_TIMESTAMP",
+      "passes": false,
+      "sql_validation": "DESC TABLE RETAIL360_RAW.LANDING.RAW_ORDER_ITEMS"
     },
     {
       "id": "BRONZE-004",
-      "phase": "Phase I: Bronze Layer",
-      "feature": "Bronze product model created",
-      "test": "SELECT * with _LOAD_TIMESTAMP",
-      "passes": true
+      "category": "bronze_layer",
+      "description": "Create RAW_PRODUCTS table with _LOAD_TIMESTAMP",
+      "passes": false,
+      "sql_validation": "DESC TABLE RETAIL360_RAW.LANDING.RAW_PRODUCTS"
+    },
+    {
+      "id": "BRONZE-005",
+      "category": "bronze_layer",
+      "description": "Create RAW_TRANSACTIONS table with _LOAD_TIMESTAMP",
+      "passes": false,
+      "sql_validation": "DESC TABLE RETAIL360_RAW.LANDING.RAW_TRANSACTIONS"
+    },
+    {
+      "id": "BRONZE-006",
+      "category": "bronze_layer",
+      "description": "Tag PII columns in RAW_CUSTOMERS (email, phone, address)",
+      "passes": false,
+      "sql_validation": "SHOW TAGS IN SCHEMA RETAIL360_RAW.LANDING"
+    },
+    {
+      "id": "BRONZE-007",
+      "category": "bronze_layer",
+      "description": "Create PII tag definition",
+      "passes": false,
+      "sql_validation": "SHOW TAGS LIKE 'PII'"
+    },
+    {
+      "id": "BRONZE-008",
+      "category": "bronze_layer",
+      "description": "Apply PII tags to customer email column",
+      "passes": false,
+      "sql_validation": "SELECT SYSTEM$GET_TAG('PII', 'RETAIL360_RAW.LANDING.RAW_CUSTOMERS.EMAIL', 'COLUMN')"
+    },
+    {
+      "id": "BRONZE-009",
+      "category": "bronze_layer",
+      "description": "Apply PII tags to customer phone column",
+      "passes": false,
+      "sql_validation": "SELECT SYSTEM$GET_TAG('PII', 'RETAIL360_RAW.LANDING.RAW_CUSTOMERS.PHONE', 'COLUMN')"
+    },
+    {
+      "id": "BRONZE-010",
+      "category": "bronze_layer",
+      "description": "Apply PII tags to customer address column",
+      "passes": false,
+      "sql_validation": "SELECT SYSTEM$GET_TAG('PII', 'RETAIL360_RAW.LANDING.RAW_CUSTOMERS.ADDRESS', 'COLUMN')"
+    },
+    {
+      "id": "BRONZE-011",
+      "category": "bronze_layer",
+      "description": "Create STREAM on RAW_CUSTOMERS for CDC",
+      "passes": false,
+      "sql_validation": "SHOW STREAMS IN RETAIL360_RAW.LANDING"
+    },
+    {
+      "id": "BRONZE-012",
+      "category": "bronze_layer",
+      "description": "Create STREAM on RAW_ORDERS for CDC",
+      "passes": false,
+      "sql_validation": "SHOW STREAMS LIKE 'RAW_ORDERS_STREAM'"
+    },
+    {
+      "id": "BRONZE-013",
+      "category": "bronze_layer",
+      "description": "Create STREAM on RAW_ORDER_ITEMS for CDC",
+      "passes": false,
+      "sql_validation": "SHOW STREAMS LIKE 'RAW_ORDER_ITEMS_STREAM'"
+    },
+    {
+      "id": "BRONZE-014",
+      "category": "bronze_layer",
+      "description": "Create STREAM on RAW_PRODUCTS for CDC",
+      "passes": false,
+      "sql_validation": "SHOW STREAMS LIKE 'RAW_PRODUCTS_STREAM'"
+    },
+    {
+      "id": "BRONZE-015",
+      "category": "bronze_layer",
+      "description": "Create STREAM on RAW_TRANSACTIONS for CDC",
+      "passes": false,
+      "sql_validation": "SHOW STREAMS LIKE 'RAW_TRANSACTIONS_STREAM'"
+    },
+    {
+      "id": "BRONZE-016",
+      "category": "bronze_layer",
+      "description": "Verify all Bronze tables have _LOAD_TIMESTAMP column",
+      "passes": false,
+      "sql_validation": "SELECT COUNT(*) FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA='LANDING' AND COLUMN_NAME='_LOAD_TIMESTAMP'"
+    },
+    {
+      "id": "BRONZE-017",
+      "category": "bronze_layer",
+      "description": "Create sample data load procedure for RAW_CUSTOMERS",
+      "passes": false,
+      "sql_validation": "SHOW PROCEDURES LIKE 'LOAD_RAW_CUSTOMERS'"
+    },
+    {
+      "id": "BRONZE-018",
+      "category": "bronze_layer",
+      "description": "Create sample data load procedure for RAW_ORDERS",
+      "passes": false,
+      "sql_validation": "SHOW PROCEDURES LIKE 'LOAD_RAW_ORDERS'"
+    },
+    {
+      "id": "BRONZE-019",
+      "category": "bronze_layer",
+      "description": "Create sample data load procedure for RAW_PRODUCTS",
+      "passes": false,
+      "sql_validation": "SHOW PROCEDURES LIKE 'LOAD_RAW_PRODUCTS'"
+    },
+    {
+      "id": "BRONZE-020",
+      "category": "bronze_layer",
+      "description": "Load sample customer data (1000+ records)",
+      "passes": false,
+      "sql_validation": "SELECT COUNT(*) >= 1000 FROM RETAIL360_RAW.LANDING.RAW_CUSTOMERS"
+    },
+    {
+      "id": "BRONZE-021",
+      "category": "bronze_layer",
+      "description": "Load sample orders data (5000+ records)",
+      "passes": false,
+      "sql_validation": "SELECT COUNT(*) >= 5000 FROM RETAIL360_RAW.LANDING.RAW_ORDERS"
+    },
+    {
+      "id": "BRONZE-022",
+      "category": "bronze_layer",
+      "description": "Load sample products data (500+ records)",
+      "passes": false,
+      "sql_validation": "SELECT COUNT(*) >= 500 FROM RETAIL360_RAW.LANDING.RAW_PRODUCTS"
+    },
+    {
+      "id": "BRONZE-023",
+      "category": "bronze_layer",
+      "description": "Verify Bronze streams are capturing changes",
+      "passes": false,
+      "sql_validation": "SHOW STREAMS IN RETAIL360_RAW.LANDING"
+    },
+    {
+      "id": "BRONZE-024",
+      "category": "bronze_layer",
+      "description": "Test stream data capture with INSERT operation",
+      "passes": false,
+      "sql_validation": "SELECT COUNT(*) FROM RETAIL360_RAW.LANDING.RAW_CUSTOMERS_STREAM"
+    },
+    {
+      "id": "BRONZE-025",
+      "category": "bronze_layer",
+      "description": "Verify all Bronze layer DDL and data loaded successfully",
+      "passes": false,
+      "sql_validation": "SELECT COUNT(*) FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_SCHEMA='LANDING'"
     },
     {
       "id": "SILVER-001",
-      "phase": "Phase I: Silver Layer",
-      "feature": "Silver customers_enriched model",
-      "test": "Joins demographics, uses CORTEX.AI_SENTIMENT on feedback, handles nulls",
-      "passes": true
+      "category": "silver_layer",
+      "description": "Create RETAIL360_SILVER.CUSTOMER_DATA schema",
+      "passes": false,
+      "sql_validation": "SHOW SCHEMAS IN DATABASE RETAIL360_SILVER"
     },
     {
       "id": "SILVER-002",
-      "phase": "Phase I: Silver Layer",
-      "feature": "Silver transactions_enriched model",
-      "test": "Calculates RFM scores, aggregates behavior metrics",
-      "passes": true
+      "category": "silver_layer",
+      "description": "Create RETAIL360_SILVER.ORDER_DATA schema",
+      "passes": false,
+      "sql_validation": "SHOW SCHEMAS IN DATABASE RETAIL360_SILVER"
     },
     {
       "id": "SILVER-003",
-      "phase": "Phase I: Silver Layer",
-      "feature": "Silver products_enriched model",
-      "test": "Product hierarchies and performance metrics",
-      "passes": true
+      "category": "silver_layer",
+      "description": "Create RETAIL360_SILVER.PRODUCT_DATA schema",
+      "passes": false,
+      "sql_validation": "SHOW SCHEMAS IN DATABASE RETAIL360_SILVER"
+    },
+    {
+      "id": "SILVER-004",
+      "category": "silver_layer",
+      "description": "Create DIM_CUSTOMERS view with data cleaning logic",
+      "passes": false,
+      "sql_validation": "DESC VIEW RETAIL360_SILVER.CUSTOMER_DATA.DIM_CUSTOMERS"
+    },
+    {
+      "id": "SILVER-005",
+      "category": "silver_layer",
+      "description": "Create DIM_PRODUCTS view with standardization",
+      "passes": false,
+      "sql_validation": "DESC VIEW RETAIL360_SILVER.PRODUCT_DATA.DIM_PRODUCTS"
+    },
+    {
+      "id": "SILVER-006",
+      "category": "silver_layer",
+      "description": "Create FACT_ORDERS view",
+      "passes": false,
+      "sql_validation": "DESC VIEW RETAIL360_SILVER.ORDER_DATA.FACT_ORDERS"
+    },
+    {
+      "id": "SILVER-007",
+      "category": "silver_layer",
+      "description": "Create FACT_ORDER_ITEMS view",
+      "passes": false,
+      "sql_validation": "DESC VIEW RETAIL360_SILVER.ORDER_DATA.FACT_ORDER_ITEMS"
+    },
+    {
+      "id": "SILVER-008",
+      "category": "silver_layer",
+      "description": "Implement email validation in DIM_CUSTOMERS",
+      "passes": false,
+      "sql_validation": "SELECT COUNT(*) FROM RETAIL360_SILVER.CUSTOMER_DATA.DIM_CUSTOMERS WHERE EMAIL LIKE '%@%'"
+    },
+    {
+      "id": "SILVER-009",
+      "category": "silver_layer",
+      "description": "Implement phone standardization in DIM_CUSTOMERS",
+      "passes": false,
+      "sql_validation": "SELECT DISTINCT LENGTH(PHONE) FROM RETAIL360_SILVER.CUSTOMER_DATA.DIM_CUSTOMERS"
+    },
+    {
+      "id": "SILVER-010",
+      "category": "silver_layer",
+      "description": "Implement deduplication logic for customers",
+      "passes": false,
+      "sql_validation": "SELECT COUNT(DISTINCT CUSTOMER_ID) = COUNT(*) FROM RETAIL360_SILVER.CUSTOMER_DATA.DIM_CUSTOMERS"
+    },
+    {
+      "id": "SILVER-011",
+      "category": "silver_layer",
+      "description": "Create stored procedure for Silver customer transformation",
+      "passes": false,
+      "sql_validation": "SHOW PROCEDURES LIKE 'TRANSFORM_CUSTOMERS'"
+    },
+    {
+      "id": "SILVER-012",
+      "category": "silver_layer",
+      "description": "Create stored procedure for Silver order transformation",
+      "passes": false,
+      "sql_validation": "SHOW PROCEDURES LIKE 'TRANSFORM_ORDERS'"
+    },
+    {
+      "id": "SILVER-013",
+      "category": "silver_layer",
+      "description": "Create stored procedure for Silver product transformation",
+      "passes": false,
+      "sql_validation": "SHOW PROCEDURES LIKE 'TRANSFORM_PRODUCTS'"
+    },
+    {
+      "id": "SILVER-014",
+      "category": "silver_layer",
+      "description": "Create incremental load table for DIM_CUSTOMERS",
+      "passes": false,
+      "sql_validation": "DESC TABLE RETAIL360_SILVER.CUSTOMER_DATA.DIM_CUSTOMERS_TBL"
+    },
+    {
+      "id": "SILVER-015",
+      "category": "silver_layer",
+      "description": "Create incremental load table for FACT_ORDERS",
+      "passes": false,
+      "sql_validation": "DESC TABLE RETAIL360_SILVER.ORDER_DATA.FACT_ORDERS_TBL"
+    },
+    {
+      "id": "SILVER-016",
+      "category": "silver_layer",
+      "description": "Create Task for customer transformation (triggered by Bronze stream)",
+      "passes": false,
+      "sql_validation": "SHOW TASKS LIKE 'TASK_TRANSFORM_CUSTOMERS'"
+    },
+    {
+      "id": "SILVER-017",
+      "category": "silver_layer",
+      "description": "Create Task for order transformation (triggered by Bronze stream)",
+      "passes": false,
+      "sql_validation": "SHOW TASKS LIKE 'TASK_TRANSFORM_ORDERS'"
+    },
+    {
+      "id": "SILVER-018",
+      "category": "silver_layer",
+      "description": "Create Task for product transformation (triggered by Bronze stream)",
+      "passes": false,
+      "sql_validation": "SHOW TASKS LIKE 'TASK_TRANSFORM_PRODUCTS'"
+    },
+    {
+      "id": "SILVER-019",
+      "category": "silver_layer",
+      "description": "Test customer transformation task execution",
+      "passes": false,
+      "sql_validation": "SELECT COUNT(*) FROM RETAIL360_SILVER.CUSTOMER_DATA.DIM_CUSTOMERS_TBL"
+    },
+    {
+      "id": "SILVER-020",
+      "category": "silver_layer",
+      "description": "Test order transformation task execution",
+      "passes": false,
+      "sql_validation": "SELECT COUNT(*) FROM RETAIL360_SILVER.ORDER_DATA.FACT_ORDERS_TBL"
+    },
+    {
+      "id": "SILVER-021",
+      "category": "silver_layer",
+      "description": "Verify data quality rules applied in Silver layer",
+      "passes": false,
+      "sql_validation": "SELECT COUNT(*) FROM RETAIL360_SILVER.CUSTOMER_DATA.DIM_CUSTOMERS_TBL WHERE EMAIL IS NULL"
+    },
+    {
+      "id": "SILVER-022",
+      "category": "silver_layer",
+      "description": "Verify referential integrity between orders and customers",
+      "passes": false,
+      "sql_validation": "SELECT COUNT(*) FROM RETAIL360_SILVER.ORDER_DATA.FACT_ORDERS_TBL o WHERE NOT EXISTS (SELECT 1 FROM RETAIL360_SILVER.CUSTOMER_DATA.DIM_CUSTOMERS_TBL c WHERE c.CUSTOMER_ID = o.CUSTOMER_ID)"
+    },
+    {
+      "id": "SILVER-023",
+      "category": "silver_layer",
+      "description": "Create metadata table to track Silver layer transformations",
+      "passes": false,
+      "sql_validation": "DESC TABLE RETAIL360_SILVER.METADATA.TRANSFORMATION_LOG"
+    },
+    {
+      "id": "SILVER-024",
+      "category": "silver_layer",
+      "description": "Implement SCD Type 2 for DIM_CUSTOMERS (optional)",
+      "passes": false,
+      "sql_validation": "SELECT COUNT(*) FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME='DIM_CUSTOMERS_TBL' AND COLUMN_NAME IN ('VALID_FROM', 'VALID_TO')"
+    },
+    {
+      "id": "SILVER-025",
+      "category": "silver_layer",
+      "description": "Create data quality check procedure for Silver layer",
+      "passes": false,
+      "sql_validation": "SHOW PROCEDURES LIKE 'CHECK_SILVER_DATA_QUALITY'"
+    },
+    {
+      "id": "SILVER-026",
+      "category": "silver_layer",
+      "description": "Verify all Silver tables populated with data",
+      "passes": false,
+      "sql_validation": "SELECT COUNT(*) > 0 FROM RETAIL360_SILVER.CUSTOMER_DATA.DIM_CUSTOMERS_TBL"
+    },
+    {
+      "id": "SILVER-027",
+      "category": "silver_layer",
+      "description": "Create view for order value calculations",
+      "passes": false,
+      "sql_validation": "DESC VIEW RETAIL360_SILVER.ORDER_DATA.VW_ORDER_VALUES"
+    },
+    {
+      "id": "SILVER-028",
+      "category": "silver_layer",
+      "description": "Create view for customer order history",
+      "passes": false,
+      "sql_validation": "DESC VIEW RETAIL360_SILVER.CUSTOMER_DATA.VW_CUSTOMER_ORDER_HISTORY"
+    },
+    {
+      "id": "SILVER-029",
+      "category": "silver_layer",
+      "description": "Test incremental processing with new Bronze data",
+      "passes": false,
+      "sql_validation": "SELECT SYSTEM$STREAM_HAS_DATA('RETAIL360_RAW.LANDING.RAW_CUSTOMERS_STREAM')"
+    },
+    {
+      "id": "SILVER-030",
+      "category": "silver_layer",
+      "description": "Verify timestamp tracking in Silver tables",
+      "passes": false,
+      "sql_validation": "SELECT COUNT(*) FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA='CUSTOMER_DATA' AND COLUMN_NAME='LAST_UPDATED_TS'"
+    },
+    {
+      "id": "SILVER-031",
+      "category": "silver_layer",
+      "description": "Create aggregated product category table",
+      "passes": false,
+      "sql_validation": "DESC TABLE RETAIL360_SILVER.PRODUCT_DATA.PRODUCT_CATEGORIES"
+    },
+    {
+      "id": "SILVER-032",
+      "category": "silver_layer",
+      "description": "Create customer segmentation base view",
+      "passes": false,
+      "sql_validation": "DESC VIEW RETAIL360_SILVER.CUSTOMER_DATA.VW_CUSTOMER_SEGMENTS"
+    },
+    {
+      "id": "SILVER-033",
+      "category": "silver_layer",
+      "description": "Implement order status normalization",
+      "passes": false,
+      "sql_validation": "SELECT DISTINCT ORDER_STATUS FROM RETAIL360_SILVER.ORDER_DATA.FACT_ORDERS_TBL"
+    },
+    {
+      "id": "SILVER-034",
+      "category": "silver_layer",
+      "description": "Create currency standardization logic (if multi-currency)",
+      "passes": false,
+      "sql_validation": "SELECT DISTINCT CURRENCY FROM RETAIL360_SILVER.ORDER_DATA.FACT_ORDERS_TBL"
+    },
+    {
+      "id": "SILVER-035",
+      "category": "silver_layer",
+      "description": "Verify all Silver layer transformations complete successfully",
+      "passes": false,
+      "sql_validation": "SELECT COUNT(*) FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_SCHEMA IN ('CUSTOMER_DATA', 'ORDER_DATA', 'PRODUCT_DATA')"
     },
     {
       "id": "GOLD-001",
-      "phase": "Phase II: Gold Layer",
-      "feature": "Gold dim_customers dimension table",
-      "test": "SCD Type 2 with complete customer profile",
-      "passes": true
+      "category": "gold_layer",
+      "description": "Create RETAIL360_GOLD.ANALYTICS schema",
+      "passes": false,
+      "sql_validation": "SHOW SCHEMAS IN DATABASE RETAIL360_GOLD"
     },
     {
       "id": "GOLD-002",
-      "phase": "Phase II: Gold Layer",
-      "feature": "Gold fct_churn_features fact table",
-      "test": "Feature engineering with frequency, recency, monetary, sentiment",
-      "passes": true
+      "category": "gold_layer",
+      "description": "Create CUSTOMER_360 view/table with all customer attributes",
+      "passes": false,
+      "sql_validation": "DESC VIEW RETAIL360_GOLD.ANALYTICS.CUSTOMER_360"
+    },
+    {
+      "id": "GOLD-003",
+      "category": "gold_layer",
+      "description": "Add RFM scores to CUSTOMER_360 (Recency, Frequency, Monetary)",
+      "passes": false,
+      "sql_validation": "SELECT COUNT(*) FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME='CUSTOMER_360' AND COLUMN_NAME IN ('RFM_RECENCY', 'RFM_FREQUENCY', 'RFM_MONETARY')"
+    },
+    {
+      "id": "GOLD-004",
+      "category": "gold_layer",
+      "description": "Calculate customer lifetime value (CLV) in CUSTOMER_360",
+      "passes": false,
+      "sql_validation": "SELECT AVG(CUSTOMER_LIFETIME_VALUE) FROM RETAIL360_GOLD.ANALYTICS.CUSTOMER_360"
+    },
+    {
+      "id": "GOLD-005",
+      "category": "gold_layer",
+      "description": "Add days_since_last_purchase metric",
+      "passes": false,
+      "sql_validation": "SELECT MAX(DAYS_SINCE_LAST_PURCHASE) FROM RETAIL360_GOLD.ANALYTICS.CUSTOMER_360"
+    },
+    {
+      "id": "GOLD-006",
+      "category": "gold_layer",
+      "description": "Add total_orders metric to CUSTOMER_360",
+      "passes": false,
+      "sql_validation": "SELECT AVG(TOTAL_ORDERS) FROM RETAIL360_GOLD.ANALYTICS.CUSTOMER_360"
+    },
+    {
+      "id": "GOLD-007",
+      "category": "gold_layer",
+      "description": "Add average_order_value metric",
+      "passes": false,
+      "sql_validation": "SELECT AVG(AVERAGE_ORDER_VALUE) FROM RETAIL360_GOLD.ANALYTICS.CUSTOMER_360"
+    },
+    {
+      "id": "GOLD-008",
+      "category": "gold_layer",
+      "description": "Add customer_segment classification",
+      "passes": false,
+      "sql_validation": "SELECT DISTINCT CUSTOMER_SEGMENT FROM RETAIL360_GOLD.ANALYTICS.CUSTOMER_360"
+    },
+    {
+      "id": "GOLD-009",
+      "category": "gold_layer",
+      "description": "Create SALES_SUMMARY aggregation view/table",
+      "passes": false,
+      "sql_validation": "DESC VIEW RETAIL360_GOLD.ANALYTICS.SALES_SUMMARY"
+    },
+    {
+      "id": "GOLD-010",
+      "category": "gold_layer",
+      "description": "Create PRODUCT_PERFORMANCE view with sales metrics",
+      "passes": false,
+      "sql_validation": "DESC VIEW RETAIL360_GOLD.ANALYTICS.PRODUCT_PERFORMANCE"
+    },
+    {
+      "id": "GOLD-011",
+      "category": "gold_layer",
+      "description": "Create REVENUE_TIMESERIES view for trend analysis",
+      "passes": false,
+      "sql_validation": "DESC VIEW RETAIL360_GOLD.ANALYTICS.REVENUE_TIMESERIES"
+    },
+    {
+      "id": "GOLD-012",
+      "category": "gold_layer",
+      "description": "Create CUSTOMER_COHORT_ANALYSIS view",
+      "passes": false,
+      "sql_validation": "DESC VIEW RETAIL360_GOLD.ANALYTICS.CUSTOMER_COHORT_ANALYSIS"
+    },
+    {
+      "id": "GOLD-013",
+      "category": "gold_layer",
+      "description": "Create stored procedure to refresh CUSTOMER_360",
+      "passes": false,
+      "sql_validation": "SHOW PROCEDURES LIKE 'REFRESH_CUSTOMER_360'"
+    },
+    {
+      "id": "GOLD-014",
+      "category": "gold_layer",
+      "description": "Create stored procedure to refresh sales aggregations",
+      "passes": false,
+      "sql_validation": "SHOW PROCEDURES LIKE 'REFRESH_SALES_SUMMARY'"
+    },
+    {
+      "id": "GOLD-015",
+      "category": "gold_layer",
+      "description": "Create Task to refresh CUSTOMER_360 daily",
+      "passes": false,
+      "sql_validation": "SHOW TASKS LIKE 'TASK_REFRESH_CUSTOMER_360'"
+    },
+    {
+      "id": "GOLD-016",
+      "category": "gold_layer",
+      "description": "Create Task to refresh SALES_SUMMARY daily",
+      "passes": false,
+      "sql_validation": "SHOW TASKS LIKE 'TASK_REFRESH_SALES_SUMMARY'"
+    },
+    {
+      "id": "GOLD-017",
+      "category": "gold_layer",
+      "description": "Test CUSTOMER_360 with sample queries",
+      "passes": false,
+      "sql_validation": "SELECT COUNT(*) FROM RETAIL360_GOLD.ANALYTICS.CUSTOMER_360 WHERE TOTAL_ORDERS > 0"
+    },
+    {
+      "id": "GOLD-018",
+      "category": "gold_layer",
+      "description": "Verify CUSTOMER_360 has all required metrics",
+      "passes": false,
+      "sql_validation": "SELECT COUNT(*) >= 10 FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME='CUSTOMER_360'"
+    },
+    {
+      "id": "GOLD-019",
+      "category": "gold_layer",
+      "description": "Create CUSTOMER_PURCHASE_BEHAVIOR view",
+      "passes": false,
+      "sql_validation": "DESC VIEW RETAIL360_GOLD.ANALYTICS.CUSTOMER_PURCHASE_BEHAVIOR"
+    },
+    {
+      "id": "GOLD-020",
+      "category": "gold_layer",
+      "description": "Create PRODUCT_CATEGORY_ANALYSIS view",
+      "passes": false,
+      "sql_validation": "DESC VIEW RETAIL360_GOLD.ANALYTICS.PRODUCT_CATEGORY_ANALYSIS"
+    },
+    {
+      "id": "GOLD-021",
+      "category": "gold_layer",
+      "description": "Add engagement_score to CUSTOMER_360",
+      "passes": false,
+      "sql_validation": "SELECT AVG(ENGAGEMENT_SCORE) FROM RETAIL360_GOLD.ANALYTICS.CUSTOMER_360"
+    },
+    {
+      "id": "GOLD-022",
+      "category": "gold_layer",
+      "description": "Add preferred_product_category to CUSTOMER_360",
+      "passes": false,
+      "sql_validation": "SELECT COUNT(DISTINCT PREFERRED_PRODUCT_CATEGORY) FROM RETAIL360_GOLD.ANALYTICS.CUSTOMER_360"
+    },
+    {
+      "id": "GOLD-023",
+      "category": "gold_layer",
+      "description": "Create MONTHLY_SALES_METRICS aggregation",
+      "passes": false,
+      "sql_validation": "DESC VIEW RETAIL360_GOLD.ANALYTICS.MONTHLY_SALES_METRICS"
+    },
+    {
+      "id": "GOLD-024",
+      "category": "gold_layer",
+      "description": "Create WEEKLY_SALES_METRICS aggregation",
+      "passes": false,
+      "sql_validation": "DESC VIEW RETAIL360_GOLD.ANALYTICS.WEEKLY_SALES_METRICS"
+    },
+    {
+      "id": "GOLD-025",
+      "category": "gold_layer",
+      "description": "Create KPI dashboard aggregation table",
+      "passes": false,
+      "sql_validation": "DESC TABLE RETAIL360_GOLD.ANALYTICS.KPI_DASHBOARD"
+    },
+    {
+      "id": "GOLD-026",
+      "category": "gold_layer",
+      "description": "Calculate churn risk indicators (pre-ML)",
+      "passes": false,
+      "sql_validation": "SELECT COUNT(*) FROM RETAIL360_GOLD.ANALYTICS.CUSTOMER_360 WHERE DAYS_SINCE_LAST_PURCHASE > 90"
+    },
+    {
+      "id": "GOLD-027",
+      "category": "gold_layer",
+      "description": "Create customer tenure calculation",
+      "passes": false,
+      "sql_validation": "SELECT AVG(CUSTOMER_TENURE_DAYS) FROM RETAIL360_GOLD.ANALYTICS.CUSTOMER_360"
+    },
+    {
+      "id": "GOLD-028",
+      "category": "gold_layer",
+      "description": "Create order frequency metrics",
+      "passes": false,
+      "sql_validation": "SELECT AVG(AVG_DAYS_BETWEEN_ORDERS) FROM RETAIL360_GOLD.ANALYTICS.CUSTOMER_360"
+    },
+    {
+      "id": "GOLD-029",
+      "category": "gold_layer",
+      "description": "Create return rate calculation per customer",
+      "passes": false,
+      "sql_validation": "SELECT AVG(RETURN_RATE) FROM RETAIL360_GOLD.ANALYTICS.CUSTOMER_360"
+    },
+    {
+      "id": "GOLD-030",
+      "category": "gold_layer",
+      "description": "Create geography-based aggregations",
+      "passes": false,
+      "sql_validation": "DESC VIEW RETAIL360_GOLD.ANALYTICS.SALES_BY_GEOGRAPHY"
+    },
+    {
+      "id": "GOLD-031",
+      "category": "gold_layer",
+      "description": "Create time-of-day purchase patterns view",
+      "passes": false,
+      "sql_validation": "DESC VIEW RETAIL360_GOLD.ANALYTICS.PURCHASE_PATTERNS_TIME"
+    },
+    {
+      "id": "GOLD-032",
+      "category": "gold_layer",
+      "description": "Create seasonal sales trends view",
+      "passes": false,
+      "sql_validation": "DESC VIEW RETAIL360_GOLD.ANALYTICS.SEASONAL_TRENDS"
+    },
+    {
+      "id": "GOLD-033",
+      "category": "gold_layer",
+      "description": "Create customer acquisition metrics",
+      "passes": false,
+      "sql_validation": "DESC VIEW RETAIL360_GOLD.ANALYTICS.CUSTOMER_ACQUISITION_METRICS"
+    },
+    {
+      "id": "GOLD-034",
+      "category": "gold_layer",
+      "description": "Create customer retention metrics",
+      "passes": false,
+      "sql_validation": "DESC VIEW RETAIL360_GOLD.ANALYTICS.CUSTOMER_RETENTION_METRICS"
+    },
+    {
+      "id": "GOLD-035",
+      "category": "gold_layer",
+      "description": "Materialize CUSTOMER_360 as table (if using views)",
+      "passes": false,
+      "sql_validation": "SELECT TABLE_TYPE FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_NAME='CUSTOMER_360'"
+    },
+    {
+      "id": "GOLD-036",
+      "category": "gold_layer",
+      "description": "Create indexes/clustering keys on CUSTOMER_360",
+      "passes": false,
+      "sql_validation": "SHOW TABLES LIKE 'CUSTOMER_360'"
+    },
+    {
+      "id": "GOLD-037",
+      "category": "gold_layer",
+      "description": "Test Gold layer query performance",
+      "passes": false,
+      "sql_validation": "SELECT COUNT(*) FROM RETAIL360_GOLD.ANALYTICS.CUSTOMER_360"
+    },
+    {
+      "id": "GOLD-038",
+      "category": "gold_layer",
+      "description": "Create documentation for Gold layer metrics",
+      "passes": false,
+      "sql_validation": "SELECT COUNT(*) FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_SCHEMA='ANALYTICS' AND COMMENT IS NOT NULL"
+    },
+    {
+      "id": "GOLD-039",
+      "category": "gold_layer",
+      "description": "Verify all Gold aggregations have data",
+      "passes": false,
+      "sql_validation": "SELECT COUNT(*) FROM RETAIL360_GOLD.ANALYTICS.SALES_SUMMARY"
+    },
+    {
+      "id": "GOLD-040",
+      "category": "gold_layer",
+      "description": "Verify Gold layer complete and ready for ML",
+      "passes": false,
+      "sql_validation": "SELECT COUNT(*) >= 5 FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_SCHEMA='ANALYTICS'"
     },
     {
       "id": "ML-001",
-      "phase": "Phase II: ML Model",
-      "feature": "Snowpark ML churn model trained",
-      "test": "dbt Python model trains and materializes as table",
-      "passes": false
+      "category": "ml_pipeline",
+      "description": "Create RETAIL360_GOLD.ML_FEATURES schema",
+      "passes": false,
+      "sql_validation": "SHOW SCHEMAS IN DATABASE RETAIL360_GOLD"
     },
     {
       "id": "ML-002",
-      "phase": "Phase II: ML Model",
-      "feature": "Model logged to Snowflake Model Registry",
-      "test": "Model appears in registry with name 'retail_churn_predictor'",
-      "passes": false
+      "category": "ml_pipeline",
+      "description": "Create ML_FEATURES table/view with all customer features",
+      "passes": false,
+      "sql_validation": "DESC VIEW RETAIL360_GOLD.ML_FEATURES.CUSTOMER_FEATURES"
     },
     {
       "id": "ML-003",
-      "phase": "Phase II: ML Model",
-      "feature": "Model outputs is_churn and churn_probability",
-      "test": "Output table has BOOLEAN is_churn and FLOAT churn_probability columns",
-      "passes": false
+      "category": "ml_pipeline",
+      "description": "Add historical churn labels to training data",
+      "passes": false,
+      "sql_validation": "SELECT COUNT(*) FROM RETAIL360_GOLD.ML_FEATURES.CUSTOMER_FEATURES WHERE IS_CHURNED IS NOT NULL"
     },
     {
-      "id": "SEARCH-001",
-      "phase": "Phase III: Cortex Search",
-      "feature": "Stage created for product manuals",
-      "test": "Stage @raw_landing/docs/ exists with 3 product manuals uploaded",
-      "passes": true
+      "id": "ML-004",
+      "category": "ml_pipeline",
+      "description": "Create feature engineering stored procedure",
+      "passes": false,
+      "sql_validation": "SHOW PROCEDURES LIKE 'GENERATE_ML_FEATURES'"
     },
     {
-      "id": "SEARCH-002",
-      "phase": "Phase III: Cortex Search",
-      "feature": "Cortex Search Service created",
-      "test": "Service 'product_manual_search' created and queryable with test search 'how to clean coffee maker'",
-      "passes": true
+      "id": "ML-005",
+      "category": "ml_pipeline",
+      "description": "Generate training dataset with features and labels",
+      "passes": false,
+      "sql_validation": "SELECT COUNT(*) FROM RETAIL360_GOLD.ML_FEATURES.TRAINING_DATA"
     },
     {
-      "id": "ANALYST-001",
-      "phase": "Phase III: Cortex Analyst",
-      "feature": "Semantic YAML created with logical tables",
-      "test": "YAML defines customers and churn_features tables with dimensions, facts, time_dimensions",
-      "passes": true
+      "id": "ML-006",
+      "category": "ml_pipeline",
+      "description": "Split training data into train/test sets",
+      "passes": false,
+      "sql_validation": "SELECT COUNT(*) FROM RETAIL360_GOLD.ML_FEATURES.TRAIN_SET"
     },
     {
-      "id": "ANALYST-002",
-      "phase": "Phase III: Cortex Analyst",
-      "feature": "Semantic YAML includes VQR with 6 queries",
-      "test": "verified_queries section has 6 validated Q&A pairs covering churn, revenue, sentiment",
-      "passes": true
+      "id": "ML-007",
+      "category": "ml_pipeline",
+      "description": "Create model training Snowpark script",
+      "passes": false,
+      "file_validation": "src/ml_pipelines/train_churn_model.py"
     },
     {
-      "id": "ANALYST-003",
-      "phase": "Phase III: Cortex Analyst",
-      "feature": "Semantic YAML uses camelCase for measures",
-      "test": "All metrics follow camelCase: totalCustomers, averageAge, churnRate, totalRevenue, etc.",
-      "passes": true
+      "id": "ML-008",
+      "category": "ml_pipeline",
+      "description": "Upload training script to CODE_STAGE",
+      "passes": false,
+      "sql_validation": "LIST @RETAIL360_RAW.LANDING.CODE_STAGE/ml_pipelines/"
     },
     {
-      "id": "ANALYST-004",
-      "phase": "Phase III: Cortex Analyst",
-      "feature": "Semantic YAML uploaded to stage",
-      "test": "File available at @RETAIL_ANALYTICS.semantic_models.retail_semantic_stage/retail_churn_360.yaml",
-      "passes": true
+      "id": "ML-009",
+      "category": "ml_pipeline",
+      "description": "Create Snowpark session in training script",
+      "passes": false,
+      "file_validation": "src/ml_pipelines/train_churn_model.py"
     },
     {
-      "id": "ANALYST-005",
-      "phase": "Phase III: Cortex Analyst",
-      "feature": "Cortex Analyst answers queries with >90% accuracy",
-      "test": "5+ test queries return correct results",
-      "passes": false
+      "id": "ML-010",
+      "category": "ml_pipeline",
+      "description": "Load training data in Snowpark DataFrame",
+      "passes": false,
+      "file_validation": "src/ml_pipelines/train_churn_model.py"
+    },
+    {
+      "id": "ML-011",
+      "category": "ml_pipeline",
+      "description": "Train XGBoost/Snowpark ML classifier model",
+      "passes": false,
+      "file_validation": "src/ml_pipelines/train_churn_model.py"
+    },
+    {
+      "id": "ML-012",
+      "category": "ml_pipeline",
+      "description": "Calculate model performance metrics (accuracy, precision, recall, F1)",
+      "passes": false,
+      "file_validation": "src/ml_pipelines/train_churn_model.py"
+    },
+    {
+      "id": "ML-013",
+      "category": "ml_pipeline",
+      "description": "Open Snowpark ML Registry connection",
+      "passes": false,
+      "file_validation": "src/ml_pipelines/train_churn_model.py"
+    },
+    {
+      "id": "ML-014",
+      "category": "ml_pipeline",
+      "description": "Register model in RETAIL360_ML.MODELS schema",
+      "passes": false,
+      "sql_validation": "SHOW MODELS IN RETAIL360_ML.MODELS"
+    },
+    {
+      "id": "ML-015",
+      "category": "ml_pipeline",
+      "description": "Use target_platforms=['WAREHOUSE'] for SQL inference",
+      "passes": false,
+      "file_validation": "src/ml_pipelines/train_churn_model.py"
+    },
+    {
+      "id": "ML-016",
+      "category": "ml_pipeline",
+      "description": "Version model as 'v1' with metrics",
+      "passes": false,
+      "sql_validation": "SHOW VERSIONS IN MODEL RETAIL360_ML.MODELS.CHURN_MODEL"
+    },
+    {
+      "id": "ML-017",
+      "category": "ml_pipeline",
+      "description": "Add sample_input_data to model registration",
+      "passes": false,
+      "file_validation": "src/ml_pipelines/train_churn_model.py"
+    },
+    {
+      "id": "ML-018",
+      "category": "ml_pipeline",
+      "description": "Add task parameter to log_model (TABULAR_BINARY_CLASSIFICATION)",
+      "passes": false,
+      "file_validation": "src/ml_pipelines/train_churn_model.py"
+    },
+    {
+      "id": "ML-019",
+      "category": "ml_pipeline",
+      "description": "Verify model registered successfully in Registry",
+      "passes": false,
+      "sql_validation": "DESC MODEL RETAIL360_ML.MODELS.CHURN_MODEL"
+    },
+    {
+      "id": "ML-020",
+      "category": "ml_pipeline",
+      "description": "Test model inference with sample data",
+      "passes": false,
+      "sql_validation": "SELECT RETAIL360_ML.MODELS.CHURN_MODEL!PREDICT(*) FROM RETAIL360_GOLD.ML_FEATURES.CUSTOMER_FEATURES LIMIT 10"
+    },
+    {
+      "id": "ML-021",
+      "category": "ml_pipeline",
+      "description": "Create PREDICT_CHURN table in Gold layer",
+      "passes": false,
+      "sql_validation": "DESC TABLE RETAIL360_GOLD.ANALYTICS.PREDICT_CHURN"
+    },
+    {
+      "id": "ML-022",
+      "category": "ml_pipeline",
+      "description": "Create scoring stored procedure",
+      "passes": false,
+      "sql_validation": "SHOW PROCEDURES LIKE 'SCORE_CHURN_PREDICTIONS'"
+    },
+    {
+      "id": "ML-023",
+      "category": "ml_pipeline",
+      "description": "Populate PREDICT_CHURN with model predictions",
+      "passes": false,
+      "sql_validation": "SELECT COUNT(*) FROM RETAIL360_GOLD.ANALYTICS.PREDICT_CHURN"
+    },
+    {
+      "id": "ML-024",
+      "category": "ml_pipeline",
+      "description": "Add churn_probability column to predictions",
+      "passes": false,
+      "sql_validation": "SELECT AVG(CHURN_PROBABILITY) FROM RETAIL360_GOLD.ANALYTICS.PREDICT_CHURN"
+    },
+    {
+      "id": "ML-025",
+      "category": "ml_pipeline",
+      "description": "Add is_churn prediction column",
+      "passes": false,
+      "sql_validation": "SELECT SUM(CASE WHEN IS_CHURN=1 THEN 1 ELSE 0 END) FROM RETAIL360_GOLD.ANALYTICS.PREDICT_CHURN"
+    },
+    {
+      "id": "ML-026",
+      "category": "ml_pipeline",
+      "description": "Create Task to refresh churn predictions weekly",
+      "passes": false,
+      "sql_validation": "SHOW TASKS LIKE 'TASK_SCORE_CHURN'"
+    },
+    {
+      "id": "ML-027",
+      "category": "ml_pipeline",
+      "description": "Test scoring Task execution",
+      "passes": false,
+      "sql_validation": "EXECUTE TASK TASK_SCORE_CHURN"
+    },
+    {
+      "id": "ML-028",
+      "category": "ml_pipeline",
+      "description": "Join churn predictions with CUSTOMER_360 view",
+      "passes": false,
+      "sql_validation": "SELECT COUNT(*) FROM RETAIL360_GOLD.ANALYTICS.CUSTOMER_360 c JOIN RETAIL360_GOLD.ANALYTICS.PREDICT_CHURN p ON c.CUSTOMER_ID=p.CUSTOMER_ID"
+    },
+    {
+      "id": "ML-029",
+      "category": "ml_pipeline",
+      "description": "Create CUSTOMER_360_WITH_CHURN comprehensive view",
+      "passes": false,
+      "sql_validation": "DESC VIEW RETAIL360_GOLD.ANALYTICS.CUSTOMER_360_WITH_CHURN"
+    },
+    {
+      "id": "ML-030",
+      "category": "ml_pipeline",
+      "description": "Validate prediction distribution (check for bias)",
+      "passes": false,
+      "sql_validation": "SELECT COUNT(*), IS_CHURN FROM RETAIL360_GOLD.ANALYTICS.PREDICT_CHURN GROUP BY IS_CHURN"
+    },
+    {
+      "id": "ML-031",
+      "category": "ml_pipeline",
+      "description": "Create model monitoring table for drift detection",
+      "passes": false,
+      "sql_validation": "DESC TABLE RETAIL360_ML.MODELS.MODEL_MONITORING"
+    },
+    {
+      "id": "ML-032",
+      "category": "ml_pipeline",
+      "description": "Document model features and target variable",
+      "passes": false,
+      "sql_validation": "SELECT COMMENT FROM INFORMATION_SCHEMA.MODELS WHERE MODEL_NAME='CHURN_MODEL'"
+    },
+    {
+      "id": "ML-033",
+      "category": "ml_pipeline",
+      "description": "Create model retraining procedure",
+      "passes": false,
+      "sql_validation": "SHOW PROCEDURES LIKE 'RETRAIN_CHURN_MODEL'"
+    },
+    {
+      "id": "ML-034",
+      "category": "ml_pipeline",
+      "description": "Verify lineage from RAW to PREDICT_CHURN in Snowsight",
+      "passes": false,
+      "manual_validation": "Check Snowsight lineage graph"
+    },
+    {
+      "id": "ML-035",
+      "category": "ml_pipeline",
+      "description": "Verify ML pipeline end-to-end functionality",
+      "passes": false,
+      "sql_validation": "SELECT COUNT(*) FROM RETAIL360_GOLD.ANALYTICS.CUSTOMER_360_WITH_CHURN WHERE CHURN_PROBABILITY IS NOT NULL"
+    },
+    {
+      "id": "CS-001",
+      "category": "cortex_search",
+      "description": "Create sample product documents (PDFs/text files)",
+      "passes": false,
+      "file_validation": "docs/sample_product_docs.txt"
+    },
+    {
+      "id": "CS-002",
+      "category": "cortex_search",
+      "description": "Upload documents to @RETAIL360_RAW.LANDING.DOCS stage",
+      "passes": false,
+      "sql_validation": "LIST @RETAIL360_RAW.LANDING.DOCS/"
+    },
+    {
+      "id": "CS-003",
+      "category": "cortex_search",
+      "description": "Create source table for Cortex Search (if needed)",
+      "passes": false,
+      "sql_validation": "DESC TABLE RETAIL360_RAW.LANDING.PRODUCT_DOCS"
+    },
+    {
+      "id": "CS-004",
+      "category": "cortex_search",
+      "description": "Create Cortex Search Service on documents",
+      "passes": false,
+      "sql_validation": "SHOW CORTEX SEARCH SERVICES IN RETAIL360_RAW.LANDING"
+    },
+    {
+      "id": "CS-005",
+      "category": "cortex_search",
+      "description": "Configure search service with content and metadata columns",
+      "passes": false,
+      "sql_validation": "DESC CORTEX SEARCH SERVICE RETAIL360_RAW.LANDING.RETAIL360_SEARCH"
+    },
+    {
+      "id": "CS-006",
+      "category": "cortex_search",
+      "description": "Set TARGET_LAG for search service",
+      "passes": false,
+      "sql_validation": "SHOW CORTEX SEARCH SERVICES LIKE 'RETAIL360_SEARCH'"
+    },
+    {
+      "id": "CS-007",
+      "category": "cortex_search",
+      "description": "Wait for search service to build index",
+      "passes": false,
+      "sql_validation": "SHOW CORTEX SEARCH SERVICES LIKE 'RETAIL360_SEARCH'"
+    },
+    {
+      "id": "CS-008",
+      "category": "cortex_search",
+      "description": "Test search query: 'return policy'",
+      "passes": false,
+      "rest_api_validation": "Cortex Search REST API"
+    },
+    {
+      "id": "CS-009",
+      "category": "cortex_search",
+      "description": "Test search query: 'product warranty'",
+      "passes": false,
+      "rest_api_validation": "Cortex Search REST API"
+    },
+    {
+      "id": "CS-010",
+      "category": "cortex_search",
+      "description": "Test search query: 'shipping information'",
+      "passes": false,
+      "rest_api_validation": "Cortex Search REST API"
+    },
+    {
+      "id": "CS-011",
+      "category": "cortex_search",
+      "description": "Verify search results relevance and ranking",
+      "passes": false,
+      "rest_api_validation": "Manual validation"
+    },
+    {
+      "id": "CS-012",
+      "category": "cortex_search",
+      "description": "Configure search filters (if using categories)",
+      "passes": false,
+      "sql_validation": "DESC CORTEX SEARCH SERVICE RETAIL360_RAW.LANDING.RETAIL360_SEARCH"
+    },
+    {
+      "id": "CS-013",
+      "category": "cortex_search",
+      "description": "Test filtered search by category",
+      "passes": false,
+      "rest_api_validation": "Cortex Search REST API"
+    },
+    {
+      "id": "CS-014",
+      "category": "cortex_search",
+      "description": "Grant usage on search service to required roles",
+      "passes": false,
+      "sql_validation": "SHOW GRANTS ON CORTEX SEARCH SERVICE RETAIL360_RAW.LANDING.RETAIL360_SEARCH"
+    },
+    {
+      "id": "CS-015",
+      "category": "cortex_search",
+      "description": "Verify Cortex Search service is active and functional",
+      "passes": false,
+      "sql_validation": "SHOW CORTEX SEARCH SERVICES LIKE 'RETAIL360_SEARCH'"
+    },
+    {
+      "id": "CA-001",
+      "category": "cortex_analyst",
+      "description": "Create semantic model YAML for CUSTOMER_360 view",
+      "passes": false,
+      "file_validation": "src/semantic_models/retail360_semantic.yaml"
+    },
+    {
+      "id": "CA-002",
+      "category": "cortex_analyst",
+      "description": "Define logical tables in semantic model",
+      "passes": false,
+      "file_validation": "src/semantic_models/retail360_semantic.yaml"
+    },
+    {
+      "id": "CA-003",
+      "category": "cortex_analyst",
+      "description": "Map Gold layer tables/views to semantic model",
+      "passes": false,
+      "file_validation": "src/semantic_models/retail360_semantic.yaml"
+    },
+    {
+      "id": "CA-004",
+      "category": "cortex_analyst",
+      "description": "Define business metrics (revenue, churn_rate, CLV)",
+      "passes": false,
+      "file_validation": "src/semantic_models/retail360_semantic.yaml"
+    },
+    {
+      "id": "CA-005",
+      "category": "cortex_analyst",
+      "description": "Add time dimensions to semantic model",
+      "passes": false,
+      "file_validation": "src/semantic_models/retail360_semantic.yaml"
+    },
+    {
+      "id": "CA-006",
+      "category": "cortex_analyst",
+      "description": "Add business-friendly column descriptions",
+      "passes": false,
+      "file_validation": "src/semantic_models/retail360_semantic.yaml"
+    },
+    {
+      "id": "CA-007",
+      "category": "cortex_analyst",
+      "description": "Define relationships between tables in semantic model",
+      "passes": false,
+      "file_validation": "src/semantic_models/retail360_semantic.yaml"
+    },
+    {
+      "id": "CA-008",
+      "category": "cortex_analyst",
+      "description": "Add filters and dimensions for slicing data",
+      "passes": false,
+      "file_validation": "src/semantic_models/retail360_semantic.yaml"
+    },
+    {
+      "id": "CA-009",
+      "category": "cortex_analyst",
+      "description": "Upload semantic model to @RETAIL360_GOLD.ANALYTICS.SEMANTIC_MODELS stage",
+      "passes": false,
+      "sql_validation": "LIST @RETAIL360_GOLD.ANALYTICS.SEMANTIC_MODELS/"
+    },
+    {
+      "id": "CA-010",
+      "category": "cortex_analyst",
+      "description": "Test Cortex Analyst with query: 'What is total revenue?'",
+      "passes": false,
+      "rest_api_validation": "Cortex Analyst REST API"
+    },
+    {
+      "id": "CA-011",
+      "category": "cortex_analyst",
+      "description": "Test query: 'Show top 10 customers by lifetime value'",
+      "passes": false,
+      "rest_api_validation": "Cortex Analyst REST API"
+    },
+    {
+      "id": "CA-012",
+      "category": "cortex_analyst",
+      "description": "Test query: 'What is the churn rate this month?'",
+      "passes": false,
+      "rest_api_validation": "Cortex Analyst REST API"
+    },
+    {
+      "id": "CA-013",
+      "category": "cortex_analyst",
+      "description": "Test query: 'Show revenue trend by month'",
+      "passes": false,
+      "rest_api_validation": "Cortex Analyst REST API"
+    },
+    {
+      "id": "CA-014",
+      "category": "cortex_analyst",
+      "description": "Verify Cortex Analyst generates correct SQL",
+      "passes": false,
+      "rest_api_validation": "Check SQL in API response"
+    },
+    {
+      "id": "CA-015",
+      "category": "cortex_analyst",
+      "description": "Verify Cortex Analyst returns accurate results",
+      "passes": false,
+      "manual_validation": "Compare with direct SQL query"
+    },
+    {
+      "id": "CA-016",
+      "category": "cortex_analyst",
+      "description": "Test complex query with multiple filters",
+      "passes": false,
+      "rest_api_validation": "Cortex Analyst REST API"
+    },
+    {
+      "id": "CA-017",
+      "category": "cortex_analyst",
+      "description": "Test aggregation query with GROUP BY",
+      "passes": false,
+      "rest_api_validation": "Cortex Analyst REST API"
+    },
+    {
+      "id": "CA-018",
+      "category": "cortex_analyst",
+      "description": "Test time-based query (last 30 days)",
+      "passes": false,
+      "rest_api_validation": "Cortex Analyst REST API"
+    },
+    {
+      "id": "CA-019",
+      "category": "cortex_analyst",
+      "description": "Document semantic model structure and usage",
+      "passes": false,
+      "file_validation": "src/semantic_models/README.md"
+    },
+    {
+      "id": "CA-020",
+      "category": "cortex_analyst",
+      "description": "Verify Cortex Analyst semantic model is production-ready",
+      "passes": false,
+      "rest_api_validation": "Cortex Analyst REST API"
     },
     {
       "id": "AGENT-001",
-      "phase": "Phase III: Cortex Agent",
-      "feature": "Cortex Agent created with SQL DDL",
-      "test": "Agent 'retail_360_agent' exists in database",
-      "passes": false
+      "category": "cortex_agent",
+      "description": "Decide on agent schema (SNOWFLAKE_INTELLIGENCE.AGENTS vs custom)",
+      "passes": false,
+      "manual_validation": "User decision required"
     },
     {
       "id": "AGENT-002",
-      "phase": "Phase III: Cortex Agent",
-      "feature": "Agent configured with Analyst tool",
-      "test": "Agent has cortex_analyst_text_to_sql tool named 'churn_analyst'",
-      "passes": false
+      "category": "cortex_agent",
+      "description": "Create agent schema if using custom location",
+      "passes": false,
+      "sql_validation": "SHOW SCHEMAS"
     },
     {
       "id": "AGENT-003",
-      "phase": "Phase III: Cortex Agent",
-      "feature": "Agent configured with Search tool",
-      "test": "Agent has cortex_search tool named 'product_search'",
-      "passes": false
+      "category": "cortex_agent",
+      "description": "Design agent specification with 3 tools",
+      "passes": false,
+      "file_validation": "src/agent_spec.json"
     },
     {
       "id": "AGENT-004",
-      "phase": "Phase III: Cortex Agent",
-      "feature": "Agent orchestrates between tools",
-      "test": "Agent handles queries requiring both Search and Analyst",
-      "passes": false
-    },
-    {
-      "id": "LINEAGE-001",
-      "phase": "Phase IV: Validation",
-      "feature": "Complete lineage visible in Snowsight",
-      "test": "Can trace from source to PREDICT_CHURN in Snowsight UI",
-      "passes": false
-    },
-    {
-      "id": "DEPLOY-001",
-      "phase": "Phase IV: Deployment",
-      "feature": "dbt Native Object deployed",
-      "test": "SHOW DBT PROJECTS returns RETAIL_CHURN_PROJECT with VERSION$1",
-      "passes": true
-    },
-    {
-      "id": "DEPLOY-001B",
-      "phase": "Phase IV: Deployment",
-      "feature": "dbt project executes successfully",
-      "test": "EXECUTE DBT PROJECT...ARGS='compile' completes without errors",
+      "category": "cortex_agent",
+      "description": "Configure Cortex Analyst tool in agent spec",
       "passes": false,
-      "notes": "Deployment successful, but execution encounters 'No module named snowflake.connector.snow_logging' - environmental issue in Snowflake dbt runtime"
+      "file_validation": "src/agent_spec.json"
     },
     {
-      "id": "DEPLOY-002",
-      "phase": "Phase IV: Deployment",
-      "feature": "All tests pass",
-      "test": "dbt test --select tag:retail_churn passes all tests",
-      "passes": false
+      "id": "AGENT-005",
+      "category": "cortex_agent",
+      "description": "Configure Cortex Search tool in agent spec",
+      "passes": false,
+      "file_validation": "src/agent_spec.json"
+    },
+    {
+      "id": "AGENT-006",
+      "category": "cortex_agent",
+      "description": "Configure System Execute SQL tool (optional)",
+      "passes": false,
+      "file_validation": "src/agent_spec.json"
+    },
+    {
+      "id": "AGENT-007",
+      "category": "cortex_agent",
+      "description": "Configure tool_resources for each tool",
+      "passes": false,
+      "file_validation": "src/agent_spec.json"
+    },
+    {
+      "id": "AGENT-008",
+      "category": "cortex_agent",
+      "description": "Set orchestration model to claude-4-sonnet",
+      "passes": false,
+      "file_validation": "src/agent_spec.json"
+    },
+    {
+      "id": "AGENT-009",
+      "category": "cortex_agent",
+      "description": "Write orchestration instructions for agent",
+      "passes": false,
+      "file_validation": "src/agent_spec.json"
+    },
+    {
+      "id": "AGENT-010",
+      "category": "cortex_agent",
+      "description": "Create RETAIL360_AGENT using CREATE AGENT SQL",
+      "passes": false,
+      "sql_validation": "SHOW AGENTS"
+    },
+    {
+      "id": "AGENT-011",
+      "category": "cortex_agent",
+      "description": "Grant USAGE on agent to required roles",
+      "passes": false,
+      "sql_validation": "SHOW GRANTS ON AGENT RETAIL360_AGENT"
+    },
+    {
+      "id": "AGENT-012",
+      "category": "cortex_agent",
+      "description": "Test agent with structured data query (use Analyst)",
+      "passes": false,
+      "rest_api_validation": "Cortex Agent REST API"
+    },
+    {
+      "id": "AGENT-013",
+      "category": "cortex_agent",
+      "description": "Test agent with document search query (use Search)",
+      "passes": false,
+      "rest_api_validation": "Cortex Agent REST API"
+    },
+    {
+      "id": "AGENT-014",
+      "category": "cortex_agent",
+      "description": "Test agent with multi-turn conversation",
+      "passes": false,
+      "rest_api_validation": "Cortex Agent REST API"
+    },
+    {
+      "id": "AGENT-015",
+      "category": "cortex_agent",
+      "description": "Verify agent orchestrates across multiple tools correctly",
+      "passes": false,
+      "rest_api_validation": "Manual validation"
+    },
+    {
+      "id": "ORCH-001",
+      "category": "orchestration",
+      "description": "Create root Task for Bronze layer ingestion",
+      "passes": false,
+      "sql_validation": "SHOW TASKS LIKE 'TASK_ROOT_BRONZE_LOAD'"
+    },
+    {
+      "id": "ORCH-002",
+      "category": "orchestration",
+      "description": "Create child Tasks for Silver transformations (after Bronze streams)",
+      "passes": false,
+      "sql_validation": "SHOW TASKS IN RETAIL360_SILVER"
+    },
+    {
+      "id": "ORCH-003",
+      "category": "orchestration",
+      "description": "Create child Tasks for Gold aggregations (after Silver)",
+      "passes": false,
+      "sql_validation": "SHOW TASKS IN RETAIL360_GOLD"
+    },
+    {
+      "id": "ORCH-004",
+      "category": "orchestration",
+      "description": "Create ML scoring Task with weekly schedule",
+      "passes": false,
+      "sql_validation": "SHOW TASKS LIKE 'TASK_SCORE_CHURN'"
+    },
+    {
+      "id": "ORCH-005",
+      "category": "orchestration",
+      "description": "Enable all Tasks in proper dependency order",
+      "passes": false,
+      "sql_validation": "SELECT COUNT(*) FROM INFORMATION_SCHEMA.TASKS WHERE STATE='started'"
+    },
+    {
+      "id": "ORCH-006",
+      "category": "orchestration",
+      "description": "Verify Task orchestration is active and succeeding",
+      "passes": false,
+      "sql_validation": "SHOW TASKS"
+    },
+    {
+      "id": "DOD-001",
+      "category": "definition_of_done",
+      "description": "SHOW TASKS confirms orchestration is active",
+      "passes": false,
+      "sql_validation": "SHOW TASKS"
+    },
+    {
+      "id": "DOD-002",
+      "category": "definition_of_done",
+      "description": "SHOW MODELS confirms churn model is registered",
+      "passes": false,
+      "sql_validation": "SHOW MODELS IN RETAIL360_ML.MODELS"
+    },
+    {
+      "id": "DOD-003",
+      "category": "definition_of_done",
+      "description": "Model is callable via SQL",
+      "passes": false,
+      "sql_validation": "SELECT RETAIL360_ML.MODELS.CHURN_MODEL!PREDICT(*) FROM RETAIL360_GOLD.ML_FEATURES.CUSTOMER_FEATURES LIMIT 1"
+    },
+    {
+      "id": "DOD-004",
+      "category": "definition_of_done",
+      "description": "Lineage from source to PREDICT_CHURN visible in Snowsight",
+      "passes": false,
+      "manual_validation": "Check Snowsight lineage graph"
+    },
+    {
+      "id": "DOD-005",
+      "category": "definition_of_done",
+      "description": "All feature_list.json items marked passes: true",
+      "passes": false,
+      "file_validation": "feature_list.json"
     }
   ]
 }

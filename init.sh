@@ -1,79 +1,68 @@
 #!/bin/bash
 
-set -e
-
-echo "========================================="
-echo "Retail 360 & Churn Platform - Init Script"
-echo "========================================="
-
+echo "=================================================="
+echo "AI-Driven Retail 360 & Predictive Churn Platform"
+echo "Initialization Script"
+echo "=================================================="
 echo ""
-echo "Step 1: Creating Snowflake databases and schemas..."
 
-snow sql -q "CREATE DATABASE IF NOT EXISTS RETAIL_ANALYTICS;"
-
-snow sql -q "CREATE SCHEMA IF NOT EXISTS RETAIL_ANALYTICS.bronze COMMENT='Raw data layer with minimal transformations';"
-snow sql -q "CREATE SCHEMA IF NOT EXISTS RETAIL_ANALYTICS.silver COMMENT='Enriched data layer with Cortex AI sentiment';"
-snow sql -q "CREATE SCHEMA IF NOT EXISTS RETAIL_ANALYTICS.gold COMMENT='Final consumption layer with ML predictions';"
-snow sql -q "CREATE SCHEMA IF NOT EXISTS RETAIL_ANALYTICS.semantic_models COMMENT='Cortex Analyst semantic model definitions';"
-
-echo ""
-echo "Step 2: Creating stages for data ingestion..."
-
-snow sql -q "USE DATABASE RETAIL_ANALYTICS;"
-snow sql -q "CREATE STAGE IF NOT EXISTS RETAIL_ANALYTICS.bronze.raw_landing COMMENT='Landing zone for raw files and product manuals';"
-
-echo ""
-echo "Step 3: Creating warehouse for compute..."
-
-snow sql -q "CREATE WAREHOUSE IF NOT EXISTS COMPUTE_WH 
-  WAREHOUSE_SIZE = XSMALL 
-  AUTO_SUSPEND = 60 
-  AUTO_RESUME = TRUE 
-  COMMENT = 'Warehouse for dbt transformations and ML workloads';"
-
-snow sql -q "USE WAREHOUSE COMPUTE_WH;"
-
-echo ""
-echo "Step 4: Granting privileges..."
-
-snow sql -q "GRANT USAGE ON DATABASE RETAIL_ANALYTICS TO ROLE ACCOUNTADMIN;"
-snow sql -q "GRANT USAGE ON ALL SCHEMAS IN DATABASE RETAIL_ANALYTICS TO ROLE ACCOUNTADMIN;"
-snow sql -q "GRANT CREATE TABLE ON ALL SCHEMAS IN DATABASE RETAIL_ANALYTICS TO ROLE ACCOUNTADMIN;"
-snow sql -q "GRANT CREATE VIEW ON ALL SCHEMAS IN DATABASE RETAIL_ANALYTICS TO ROLE ACCOUNTADMIN;"
-snow sql -q "GRANT CREATE MODEL ON SCHEMA RETAIL_ANALYTICS.gold TO ROLE ACCOUNTADMIN;"
-
-echo ""
-echo "Step 5: Setting up Python virtual environment..."
-
-if [ ! -d "venv" ]; then
-  python3 -m venv venv
-  echo "Virtual environment created"
+echo "Checking Snowflake CLI installation..."
+if ! command -v snow &> /dev/null; then
+    echo "ERROR: Snowflake CLI not found. Please install: pip install snowflake-cli-labs"
+    exit 1
 fi
-
-source venv/bin/activate
-
-echo "Installing Python dependencies..."
-pip install --upgrade pip
-pip install dbt-snowflake snowflake-snowpark-python snowflake-ml-python pandas scikit-learn xgboost
-
+echo "✓ Snowflake CLI found"
 echo ""
-echo "Step 6: Installing dbt dependencies..."
 
-cd dbt_project
-dbt deps || echo "No packages to install"
-cd ..
-
+echo "Checking Snowflake connection..."
+if ! snow connection test 2>/dev/null; then
+    echo "WARNING: No active Snowflake connection found"
+    echo "Please run: snow connection add"
+    echo "Or set active connection: snow connection set-default <connection_name>"
+else
+    echo "✓ Snowflake connection active"
+fi
 echo ""
-echo "========================================="
-echo "✅ Initialization complete!"
-echo "========================================="
+
+echo "Creating project directory structure..."
+mkdir -p src/transformations/bronze
+mkdir -p src/transformations/silver
+mkdir -p src/transformations/gold
+mkdir -p src/ml_pipelines
+mkdir -p src/semantic_models
+mkdir -p docs
+echo "✓ Directory structure created"
+echo ""
+
+echo "Deploying infrastructure (databases, schemas, stages, warehouses)..."
+if [ -f "setup.sql" ]; then
+    echo "Executing setup.sql..."
+    snow sql -f setup.sql
+    echo "✓ Infrastructure deployed"
+else
+    echo "WARNING: setup.sql not found. Run this script after creating setup.sql"
+fi
+echo ""
+
+echo "Uploading code to Snowflake stages..."
+if snow stage list @RETAIL360_RAW.LANDING.CODE_STAGE 2>/dev/null; then
+    snow stage copy ./src @RETAIL360_RAW.LANDING.CODE_STAGE --overwrite
+    echo "✓ Code uploaded to CODE_STAGE"
+else
+    echo "WARNING: CODE_STAGE not found. Will upload after setup.sql runs"
+fi
+echo ""
+
+echo "=================================================="
+echo "Initialization Complete!"
+echo "=================================================="
 echo ""
 echo "Next steps:"
-echo "1. Activate virtual environment: source venv/bin/activate"
-echo "2. Review feature_list.json for development roadmap"
-echo "3. Start implementing bronze layer models"
+echo "1. Review feature_list.json for implementation checklist"
+echo "2. Update claude-progress.txt as you complete features"
+echo "3. Follow one-feature-at-a-time implementation pattern"
+echo "4. Commit changes after each verified feature"
 echo ""
-echo "Usage:"
-echo "  dbt run --select tag:bronze"
-echo "  dbt test --select tag:bronze"
+echo "To deploy infrastructure: ./init.sh"
+echo "To check status: snow sql -q 'SHOW DATABASES'"
 echo ""

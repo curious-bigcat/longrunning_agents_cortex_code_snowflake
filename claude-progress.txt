@@ -1,268 +1,143 @@
-================================================================================
-Retail 360 & Predictive Churn Platform - Session Progress Log
-================================================================================
+# AI-Driven Retail 360 & Predictive Churn Platform
+# Session Progress Log
 
-PROJECT OVERVIEW:
-  Domain: Retail Analytics & Customer Experience
-  Goal: End-to-end pipeline from raw data to conversational Cortex Agent
-  Tech Stack: Snowflake, dbt, Snowpark ML, Cortex AI (Search, Analyst, Agents)
+## Project Status
+- **Project Start**: December 18, 2025
+- **Current Phase**: Session 1 - Initialization
+- **Total Features**: 206
+- **Completed Features**: 0
+- **Current Session**: 1
 
-================================================================================
-SESSION 1 - Project Initialization
-Date: 2025-12-17
-Status: COMPLETED
-================================================================================
+---
 
-COMPLETED:
-- ✅ Created project directory structure
-  - dbt_project/models/{bronze,silver,gold}
-  - dbt_project/semantic_models
-  - dbt_project/tests, macros
-  
-- ✅ Created feature_list.json with 35 atomic test cases
-  - Phase 0: Initialization (5 features)
-  - Phase I: Bronze/Silver Layers (7 features)
-  - Phase II: Gold Layer & ML (5 features)
-  - Phase III: Cortex AI Services (13 features)
-  - Phase IV: Deployment (3 features)
+## Session 1: Initialization (December 18, 2025)
 
-- ✅ Created init.sh environment setup script
-  - Snowflake database/schema creation (bronze, silver, gold, semantic_models)
-  - Stage creation (@raw_landing for docs and data)
-  - Warehouse creation (COMPUTE_WH)
-  - Python venv setup with dependencies
-  - dbt installation and configuration
+### Objective
+Build project harness and infrastructure for long-running agent pattern.
 
-- ✅ Created dbt_project.yml configuration
-  - Profile: 'default' (uses Snowflake connection 'default')
-  - Materialization strategy: bronze=view, silver/gold=table
-  - Tags for all models: 'retail_churn'
-  - Schema separation: bronze, silver, gold
+### Completed Tasks
+1. ✅ Created project directory structure:
+   - `src/transformations/` (bronze, silver, gold subdirectories)
+   - `src/ml_pipelines/`
+   - `src/semantic_models/`
+   - `docs/`
 
-- ✅ Initialized this session log (claude-progress.txt)
+2. ✅ Generated `feature_list.json`:
+   - 206 atomic test cases across 9 categories
+   - Categories: infrastructure (15), bronze_layer (25), silver_layer (35), gold_layer (40), ml_pipeline (35), cortex_search (15), cortex_analyst (20), cortex_agent (15), orchestration (6)
+   - Each feature has validation query/method
+   - All initially marked as `passes: false`
 
-- ✅ Git commit: 6748c2e - Initial baseline
+3. ✅ Created `init.sh`:
+   - Environment validation (Snowflake CLI)
+   - Directory creation
+   - Infrastructure deployment automation
+   - Code upload to Snowflake stages
 
-================================================================================
-SESSION 2 - Bronze Layer Implementation
-Date: 2025-12-17
-Status: COMPLETED
-================================================================================
+4. ✅ Created `setup.sql`:
+   - 4 databases: RETAIL360_RAW, RETAIL360_SILVER, RETAIL360_GOLD, RETAIL360_ML
+   - 10+ schemas across all databases
+   - 5 stages for code, docs, and semantic models
+   - 3 warehouses: COMPUTE_WH, ANALYTICS_WH, ML_WH
+   - PII tag definition
+   - Permission grants
+   - Validation queries
 
-COMPLETED:
-- ✅ INIT-005: Verified dbt_project.yml configuration
-- ✅ Environment Setup: All Snowflake objects already exist from Session 1
-  - Database: RETAIL_ANALYTICS
-  - Schemas: bronze, silver, gold, semantic_models
-  - Stage: @raw_landing
-  - Warehouse: COMPUTE_WH
+5. ✅ Created `claude-progress.txt` (this file)
 
-- ✅ BRONZE-001: Created source definitions (sources.yml)
-  - Defined 3 raw sources: raw_customers, raw_transactions, raw_products
-  - All include _LOAD_TIMESTAMP column
-  - Added dbt tests for not_null and unique constraints
+6. ⏳ Initialize Git repository and make initial commit (next)
 
-- ✅ Created sample raw tables with data
-  - raw_customers (5 records with feedback text)
-  - raw_transactions (9 records)
-  - raw_products (5 records)
+### Next Steps for Session 2+
+1. Execute `setup.sql` to deploy infrastructure
+2. Validate infrastructure with feature checks (INFRA-001 through INFRA-015)
+3. Begin Bronze layer implementation (one feature at a time)
+4. Follow pattern: Pick feature → Implement → Verify → Update feature_list.json → Commit
 
-- ✅ BRONZE-002: Created bronze_customers view
-  - SELECT * from raw_customers with _LOAD_TIMESTAMP
-  - Handles null emails (customer_id=3)
-  - Verified query returns 3 rows
+### Notes
+- Using discrete session strategy for long-running project
+- Each session should implement ONE feature completely
+- Always read this file at session start to understand context
+- Update feature_list.json.passes to true after verification
+- Commit after each feature completion
 
-- ✅ BRONZE-003: Created bronze_transactions view
-  - SELECT * from raw_transactions with _LOAD_TIMESTAMP
+---
 
-- ✅ BRONZE-004: Created bronze_products view
-  - SELECT * from raw_products with _LOAD_TIMESTAMP
+## Implementation Pattern
 
-- ✅ Created dbt SQL model files
-  - bronze_customers.sql
-  - bronze_transactions.sql
-  - bronze_products.sql
+### Before Each Session
+1. Read `claude-progress.txt` (this file)
+2. Read `feature_list.json` to see completed features
+3. Review recent git commits: `git log --oneline -10`
 
-- ✅ Created dbt profiles.yml
-  - Uses externalbrowser authentication
-  - Connected to RETAIL_ANALYTICS database
+### During Session
+1. Pick ONE pending feature from `feature_list.json`
+2. Implement the feature completely
+3. Test/verify using the validation query
+4. Update feature passes to `true` in feature_list.json
+5. Commit with message: "feat: [FEATURE-ID] description"
+6. Update this progress log
 
-NEXT STEPS:
-1. Begin Phase I: Silver layer with Cortex AI sentiment analysis
-2. Implement SILVER-001: customers_enriched with AI_SENTIMENT
-3. Implement SILVER-002: transactions_enriched with RFM scores
-4. Implement SILVER-003: products_enriched
+### After Session
+1. Update session summary in this file
+2. Note any blockers or decisions needed
+3. Ensure all changes committed
 
-BLOCKERS:
-- None
+---
 
-NOTES:
-- Bronze layer uses direct SQL via snowflake_sql_execute
-- dbt CLI has authentication challenges; using direct Snowflake SQL instead
-- All raw tables include required _LOAD_TIMESTAMP column
-- Sample data includes null email for testing null handling
-- Ready for Silver layer with Cortex AI enrichment
+## Feature Categories Summary
 
-================================================================================
+| Category | Total | Completed | Pending |
+|----------|-------|-----------|---------|
+| Infrastructure | 15 | 0 | 15 |
+| Bronze Layer | 25 | 0 | 25 |
+| Silver Layer | 35 | 0 | 35 |
+| Gold Layer | 40 | 0 | 40 |
+| ML Pipeline | 35 | 0 | 35 |
+| Cortex Search | 15 | 0 | 15 |
+| Cortex Analyst | 20 | 0 | 20 |
+| Cortex Agent | 15 | 0 | 15 |
+| Orchestration | 6 | 0 | 6 |
+| **TOTAL** | **206** | **0** | **206** |
 
-================================================================================
-SESSION 3 - Silver Layer Implementation
-Date: 2025-12-17
-Status: COMPLETED
-================================================================================
+---
 
-COMPLETED:
-- ✅ SILVER-001: customers_enriched with SNOWFLAKE.CORTEX.SENTIMENT
-  - Applied AI sentiment analysis on customer_feedback column
-  - Handles NULL feedback gracefully
-  - Sentiment scores range from -1 (negative) to +1 (positive)
-  - Verified: Customer 1 (0.87), Customer 2 (-0.33), Customer 4 (0.89)
+## Key Decisions Log
 
-- ✅ SILVER-002: transactions_enriched with RFM scores
-  - Recency: Days since last transaction (494 to 652 days)
-  - Frequency: Count of transactions per customer (1-3)
-  - Monetary: Total amount spent ($89.99 to $259.96)
-  - Additional metrics: avg_order_value, customer_lifetime_days
+### Infrastructure
+- Using Snowflake-native orchestration (Tasks + Streams)
+- Using Snowpark ML Registry with target_platforms=['WAREHOUSE']
+- PII tagging implemented at Bronze layer
+- Three-tier warehouse strategy: COMPUTE, ANALYTICS, ML
 
-- ✅ SILVER-003: products_enriched with hierarchies and performance
-  - Product hierarchy: category > subcategory > brand
-  - Profit margin calculations (66-85%)
-  - Performance metrics: times_purchased, total_revenue, total_quantity_sold
-  - Sales analysis: Coffee Maker leads with $239.98 revenue
+### Data Pipeline
+- Bronze → Silver → Gold medallion architecture
+- Silver layer uses stored procedures for transformations
+- Gold layer focuses on CUSTOMER_360 view with RFM/CLV metrics
+- Incremental processing via Streams and Tasks
 
-- ✅ Created dbt SQL model files
-  - customers_enriched.sql (uses CORTEX.SENTIMENT function)
-  - transactions_enriched.sql (RFM calculation with CTEs)
-  - products_enriched.sql (performance metrics and hierarchies)
+### ML Strategy
+- Snowpark ML for training (XGBoost or Snowpark ML classifier)
+- Binary classification: is_churn + churn_probability
+- Model versioning in Registry (v1, v2, etc.)
+- Weekly scoring refresh Task
 
-- ✅ All tables created as materialized tables in silver schema
-- ✅ All queries tested and verified with sample data
+### Cortex AI
+- Cortex Search on @RETAIL360_RAW.LANDING.DOCS/
+- Cortex Analyst with semantic model for Gold layer
+- Cortex Agent with multi-tool orchestration (Analyst + Search + SQL)
 
-NEXT STEPS:
-1. Begin Phase II: Gold layer (dim_customers, fct_churn_features)
-2. Implement ML-001: Snowpark ML churn model training
-3. Register model in Snowflake Model Registry
+---
 
-BLOCKERS:
-- None
+## Blockers / Open Questions
 
-NOTES:
-- SNOWFLAKE.CORTEX.SENTIMENT works excellently for feedback analysis
-- RFM scores provide strong foundation for churn prediction
-- Product hierarchies enable category-level analysis
-- Silver layer tables are now ready for gold layer consumption
-- 12/35 features now passing (34% complete)
+None at this time. Ready to begin Session 2.
 
-================================================================================
+---
 
+## Session Summaries
 
-================================================================================
-SESSION 4 - Gold Layer & ML Model Implementation
-Date: 2025-12-17
-Status: COMPLETED
-================================================================================
-
-COMPLETED:
-- ✅ GOLD-001: dim_customers dimension table
-  - SCD Type 2 structure with effective_date, end_date, is_current
-  - Sentiment categorization: Positive/Negative/Neutral/No Feedback
-  - Customer tenure calculation in days (950-1067 days)
-  - All 5 customers loaded successfully
-
-- ✅ GOLD-002: fct_churn_features fact table
-  - Feature engineering: RFM + sentiment + tenure
-  - Churn labels: All 5 customers flagged as churn (recency > 365 days)
-  - Churn probability scores: 0.7 for all (based on heuristic rules)
-  - Handles NULL values with COALESCE defaults
-
-- ✅ Created dbt model files
-  - models/gold/dim_customers.sql (refs customers_enriched)
-  - models/gold/fct_churn_features.sql (refs dim_customers, transactions_enriched)
-  - models/gold/predict_churn.py (Snowpark ML with RandomForest)
-
-- ✅ Snowpark ML model created
-  - Uses RandomForestClassifier with 100 estimators
-  - 8 features: age, tenure, sentiment, recency, frequency, monetary, AOV, lifetime
-  - Outputs: is_churn (BOOLEAN), churn_probability (FLOAT)
-  - Includes model registry logging code
-
-- ✅ All tables materialized in gold schema
-- ✅ Verified data quality: 5 rows, all features populated
-
-NEXT STEPS:
-1. Deploy dbt as Native Snowflake Object (snow dbt deploy)
-2. Verify: SHOW DBT PROJECTS returns retail_churn_project
-3. Expand feature_list.json to 200+ atomic test cases
-4. Begin Phase III: Cortex AI Services (Search, Analyst, Agents)
-
-BLOCKERS:
-- None
-
-NOTES:
-- All customers showing churn due to >365 day recency (expected with sample data)
-- ML model ready but needs larger dataset for meaningful training
-- dbt Python model will execute when dbt project object is deployed
-- Gold layer provides clean feature store for ML and analytics
-- 14/31 features now passing (45% complete)
-- Need to expand to 200+ features per updated agents.md requirement
-
-================================================================================
-
-
-
-================================================================================
-SESSION 5 - dbt Native Object Deployment
-Date: 2025-12-17
-Status: PARTIAL COMPLETION (Deployment successful, execution blocked by environment issue)
-================================================================================
-
-COMPLETED:
-- ✅ DEPLOY-001: dbt Native Object deployed
-  - Created internal stage: @RETAIL_ANALYTICS.bronze.dbt_project_stage
-  - Uploaded all dbt project files via 'snow stage copy'
-  - Created dbt project object using SQL: CREATE DBT PROJECT
-  - Verified: SHOW DBT PROJECTS returns RETAIL_CHURN_PROJECT
-  - Version: VERSION$1
-  - dbt version: 1.9.2b
-  - Default target: dev
-
-- ✅ Workaround for CLI limitation
-  - Snowflake CLI version 3.7.1 doesn't include 'snow dbt' commands
-  - Used SQL deployment approach: CREATE DBT PROJECT FROM '@stage/'
-  - Successfully deployed without CLI dbt commands
-
-- ✅ Updated feature_list.json
-  - DEPLOY-001 marked as passing (deployment successful)
-  - Added DEPLOY-001B to track execution issue
-
-BLOCKED:
-- ❌ DEPLOY-001B: dbt project execution fails
-  - Command: EXECUTE DBT PROJECT...ARGS='compile'
-  - Error: "No module named 'snowflake.connector.snow_logging'"
-  - Issue: Missing Python module in Snowflake dbt runtime environment
-  - Tried commands: compile, parse (both failed with same error)
-  - This is a Snowflake platform environmental issue, not a project code issue
-
-NEXT STEPS:
-1. Proceed with Phase III: Cortex AI Services (Search, Analyst, Agents)
-   - SEARCH-001/002: Create Cortex Search for product manuals
-   - ANALYST-001-005: Create semantic model and Cortex Analyst
-   - AGENT-001-004: Create Cortex Agent orchestrating Search + Analyst
-2. Expand feature_list.json to 200+ atomic test cases
-3. Return to dbt execution when Snowflake environment is fixed
-
-BLOCKERS:
-- dbt project execution blocked by missing snowflake.connector.snow_logging module
-- This is a Snowflake platform issue, not user-fixable
-- Deployment itself is successful, only execution is affected
-
-NOTES:
-- dbt project object successfully created (deployment works)
-- Project structure is correct per Snowflake documentation
-- profiles.yml and dbt_project.yml validated
-- 15/31 features now passing (48% complete)
-- Can proceed with Cortex AI services independently
-- ML model (predict_churn.py) won't execute until dbt runtime issue is resolved
-
-================================================================================
-
+### Session 1 (Dec 18, 2025) - INITIALIZATION
+- Status: ✅ COMPLETE
+- Features Completed: 0 (harness only)
+- Time: ~30 minutes
+- Next Session Goal: Deploy infrastructure (INFRA-001 to INFRA-015)

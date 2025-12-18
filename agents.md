@@ -9,77 +9,75 @@ Stakeholders: Business Executives (Consumption), Data Engineers (Pipeline).
 2. Tech Stack & Requirements
 Data Platform: Snowflake (Standard Edition or higher).
 
-Transformation: dbt Projects on Snowflake (Native Objects).
+Transformation: Snowflake SQL & Snowpark (Stored Procedures/Tasks).
 
 Machine Learning: Snowpark ML (Modeling & Registry).
 
 AI Services: Cortex Analyst, Cortex Search, and Cortex Agents.
 
-Orchestration: Cortex Code CLI + Snowflake CLI (snow dbt deploy).
+Orchestration: Snowflake CLI & Snowflake Tasks.
 
 3. Long-Running Agent Pattern
 This project follows a discrete session strategy to bridge context gaps across hours or days.
 
 A. Initializer Agent (Session 1)
-The first session builds the "harness" for the lifecycle.
+Builds the "harness" for the lifecycle.
 
-Requirement: Create feature_list.json with 200+ atomic test cases (e.g., "dbt Project Object created", "Snowpark ML versioned in Registry").
+Requirement: Create feature_list.json with 200+ atomic test cases (e.g., "Snowpark ML versioned in Registry", "Cortex Search Service active").
 
 Artifacts: init.sh (env setup), claude-progress.txt (handoff log), and Initial Git Commit.
 
 B. Coding Agent (Sessions 2+)
 Session Start: Read claude-progress.txt, feature_list.json, and git log.
 
-One-Feature Rule: Implement exactly one feature, verify it, update JSON to passes: true, and commit.
+One-Feature Rule: Implement exactly one feature (e.g., one stored procedure or view), verify it, update JSON to passes: true, and commit.
 
-4. dbt Project Object Deployment Strategy
-Unlike traditional dbt Core, we will deploy dbt as a Native Snowflake Object.
+4. Snowflake Native Deployment Strategy
+Instead of external transformation tools, we will leverage Snowflake Native Objects (Tasks, Streams, and Procedures) managed via the Snowflake CLI.
 
-Project Requirements:
-profiles.yml: Must define the database, role, schema, and type.
-
-Schema Pre-requisite: The target schema defined in profiles.yml must exist before the project object is created.
+Logic Encapsulation: All transformations are stored as SQL Views or Snowpark Stored Procedures.
 
 Deployment Commands:
-Agents should prioritize the Snowflake CLI for deployment:
 
-Initial Deploy: snow dbt deploy retail_churn_project --source ./dbt_project.
+Infrastructure: snow sql -f setup.sql (Creates DBs, Schemas, and Stages).
 
-Update/New Version: snow dbt deploy retail_churn_project --force (Creates an incremental VERSION$n object).
+Code Upload: snow stage copy ./src @code_stage (Syncs Python logic to Snowflake).
 
-Scheduling: Use SQL to create a task to run the dbt project object on a schedule.
+Scheduling: Use Snowflake Tasks to orchestrate the pipeline from Bronze to Gold.
 
 5. Project Structure & Conventions
 Plaintext
 
 /
-├── dbt_project/              # Core dbt project
-│   ├── dbt_project.yml       # Specifies connection profile
-│   ├── profiles.yml          # Connection definitions for Snowflake
-│   ├── models/ {bronze, silver, gold}
+├── src/
+│   ├── transformations/      # SQL/Python files for Bronze, Silver, Gold
+│   ├── ml_pipelines/        # Snowpark ML training & scoring scripts
 │   └── semantic_models/      # YAML for Cortex Analyst
 ├── feature_list.json         # Master test checklist
 ├── claude-progress.txt       # Session-to-session progress log
-└── init.sh                   # Creates DB/Schemas and Git stages
+├── init.sh                   # Creates DB/Schemas and Git stages
+└── setup.sql                 # Core DDL for Snowflake environment
 6. Phase-Specific Requirements
-Phase I: Ingestion & dbt Scaffolding
+Phase I: Ingestion & Pipeline Scaffolding
 Requirement: Identify PII and ensure all raw tables have _LOAD_TIMESTAMP.
 
-Deployment: Create the DBT PROJECT object in the BRONZE schema using snow dbt deploy.
+Deployment: Create Snowflake Streams on raw tables to capture CDC (Change Data Capture) and trigger Tasks for transformation.
 
 Phase II: Intelligence (Snowpark ML)
 Requirement: Train model to output is_churn and churn_probability.
 
-Constraint: All ML logic must be encapsulated in a dbt Python model within the dbt project object.
+Constraint: Use Snowpark ML Registry to version the model. Scoring must be implemented as a Snowflake User-Defined Function (UDF) or within a Task.
 
 Phase III: Conversational Interface (Cortex AI)
-Cortex Search: Create service on @raw_landing/docs/ focusing on CONTENT.
+Cortex Search: Create service on @raw_landing/docs/ focusing on content retrieval for RAG.
 
-Cortex Analyst: Map the dbt project's Gold layer into a Semantic YAML with a VQR.
+Cortex Analyst: Map the Snowflake Gold layer (Aggregated Customer 360 views) into a Semantic YAML file to enable natural language querying.
 
 7. Definition of Done (DoD)
-[ ] dbt Object: SHOW DBT PROJECTS confirms the object exists and is versioned.
+[ ] Pipeline: SHOW TASKS confirms the orchestration is active and succeeding.
 
-[ ] Lineage: Complete flow from S3 to PREDICT_CHURN is visible in Snowsight.
+[ ] ML Registry: SHOW MODELS confirms the churn model is registered and callable.
+
+[ ] Lineage: Complete flow from S3 to PREDICT_CHURN table is visible in Snowsight.
 
 [ ] Automation: All feature_list.json items are marked passes: true.
