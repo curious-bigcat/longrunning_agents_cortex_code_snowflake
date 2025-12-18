@@ -866,84 +866,84 @@
       "id": "ML-007",
       "category": "ml_pipeline",
       "description": "Create model training Snowpark script",
-      "passes": false,
+      "passes": true,
       "file_validation": "src/ml_pipelines/train_churn_model.py"
     },
     {
       "id": "ML-008",
       "category": "ml_pipeline",
       "description": "Upload training script to CODE_STAGE",
-      "passes": false,
+      "passes": true,
       "sql_validation": "LIST @RETAIL360_RAW.LANDING.CODE_STAGE/ml_pipelines/"
     },
     {
       "id": "ML-009",
       "category": "ml_pipeline",
       "description": "Create Snowpark session in training script",
-      "passes": false,
+      "passes": true,
       "file_validation": "src/ml_pipelines/train_churn_model.py"
     },
     {
       "id": "ML-010",
       "category": "ml_pipeline",
       "description": "Load training data in Snowpark DataFrame",
-      "passes": false,
+      "passes": true,
       "file_validation": "src/ml_pipelines/train_churn_model.py"
     },
     {
       "id": "ML-011",
       "category": "ml_pipeline",
       "description": "Train XGBoost/Snowpark ML classifier model",
-      "passes": false,
+      "passes": true,
       "file_validation": "src/ml_pipelines/train_churn_model.py"
     },
     {
       "id": "ML-012",
       "category": "ml_pipeline",
       "description": "Calculate model performance metrics (accuracy, precision, recall, F1)",
-      "passes": false,
+      "passes": true,
       "file_validation": "src/ml_pipelines/train_churn_model.py"
     },
     {
       "id": "ML-013",
       "category": "ml_pipeline",
       "description": "Open Snowpark ML Registry connection",
-      "passes": false,
+      "passes": true,
       "file_validation": "src/ml_pipelines/train_churn_model.py"
     },
     {
       "id": "ML-014",
       "category": "ml_pipeline",
       "description": "Register model in RETAIL360_ML.MODELS schema",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SHOW MODELS IN RETAIL360_ML.MODELS"
     },
     {
       "id": "ML-015",
       "category": "ml_pipeline",
       "description": "Use target_platforms=['WAREHOUSE'] for SQL inference",
-      "passes": false,
+      "passes": true,
       "file_validation": "src/ml_pipelines/train_churn_model.py"
     },
     {
       "id": "ML-016",
       "category": "ml_pipeline",
       "description": "Version model as 'v1' with metrics",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SHOW VERSIONS IN MODEL RETAIL360_ML.MODELS.CHURN_MODEL"
     },
     {
       "id": "ML-017",
       "category": "ml_pipeline",
       "description": "Add sample_input_data to model registration",
-      "passes": false,
+      "passes": true,
       "file_validation": "src/ml_pipelines/train_churn_model.py"
     },
     {
       "id": "ML-018",
       "category": "ml_pipeline",
       "description": "Add task parameter to log_model (TABULAR_BINARY_CLASSIFICATION)",
-      "passes": false,
+      "passes": true,
       "file_validation": "src/ml_pipelines/train_churn_model.py"
     },
     {
