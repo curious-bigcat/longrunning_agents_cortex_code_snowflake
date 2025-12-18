@@ -621,35 +621,35 @@
       "id": "GOLD-012",
       "category": "gold_layer",
       "description": "Create CUSTOMER_COHORT_ANALYSIS view",
-      "passes": false,
+      "passes": true,
       "sql_validation": "DESC VIEW RETAIL360_GOLD.ANALYTICS.CUSTOMER_COHORT_ANALYSIS"
     },
     {
       "id": "GOLD-013",
       "category": "gold_layer",
       "description": "Create stored procedure to refresh CUSTOMER_360",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SHOW PROCEDURES LIKE 'REFRESH_CUSTOMER_360'"
     },
     {
       "id": "GOLD-014",
       "category": "gold_layer",
       "description": "Create stored procedure to refresh sales aggregations",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SHOW PROCEDURES LIKE 'REFRESH_SALES_SUMMARY'"
     },
     {
       "id": "GOLD-015",
       "category": "gold_layer",
       "description": "Create Task to refresh CUSTOMER_360 daily",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SHOW TASKS LIKE 'TASK_REFRESH_CUSTOMER_360'"
     },
     {
       "id": "GOLD-016",
       "category": "gold_layer",
       "description": "Create Task to refresh SALES_SUMMARY daily",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SHOW TASKS LIKE 'TASK_REFRESH_SALES_SUMMARY'"
     },
     {
