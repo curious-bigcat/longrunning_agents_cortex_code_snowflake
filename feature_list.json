@@ -747,7 +747,7 @@
       "id": "GOLD-030",
       "category": "gold_layer",
       "description": "Create geography-based aggregations",
-      "passes": false,
+      "passes": true,
       "sql_validation": "DESC VIEW RETAIL360_GOLD.ANALYTICS.SALES_BY_GEOGRAPHY"
     },
     {
