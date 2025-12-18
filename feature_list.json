@@ -299,266 +299,266 @@
       "id": "SILVER-001",
       "category": "silver_layer",
       "description": "Create RETAIL360_SILVER.CUSTOMER_DATA schema",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SHOW SCHEMAS IN DATABASE RETAIL360_SILVER"
     },
     {
       "id": "SILVER-002",
       "category": "silver_layer",
       "description": "Create RETAIL360_SILVER.ORDER_DATA schema",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SHOW SCHEMAS IN DATABASE RETAIL360_SILVER"
     },
     {
       "id": "SILVER-003",
       "category": "silver_layer",
       "description": "Create RETAIL360_SILVER.PRODUCT_DATA schema",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SHOW SCHEMAS IN DATABASE RETAIL360_SILVER"
     },
     {
       "id": "SILVER-004",
       "category": "silver_layer",
       "description": "Create DIM_CUSTOMERS view with data cleaning logic",
-      "passes": false,
+      "passes": true,
       "sql_validation": "DESC VIEW RETAIL360_SILVER.CUSTOMER_DATA.DIM_CUSTOMERS"
     },
     {
       "id": "SILVER-005",
       "category": "silver_layer",
       "description": "Create DIM_PRODUCTS view with standardization",
-      "passes": false,
+      "passes": true,
       "sql_validation": "DESC VIEW RETAIL360_SILVER.PRODUCT_DATA.DIM_PRODUCTS"
     },
     {
       "id": "SILVER-006",
       "category": "silver_layer",
       "description": "Create FACT_ORDERS view",
-      "passes": false,
+      "passes": true,
       "sql_validation": "DESC VIEW RETAIL360_SILVER.ORDER_DATA.FACT_ORDERS"
     },
     {
       "id": "SILVER-007",
       "category": "silver_layer",
       "description": "Create FACT_ORDER_ITEMS view",
-      "passes": false,
+      "passes": true,
       "sql_validation": "DESC VIEW RETAIL360_SILVER.ORDER_DATA.FACT_ORDER_ITEMS"
     },
     {
       "id": "SILVER-008",
       "category": "silver_layer",
       "description": "Implement email validation in DIM_CUSTOMERS",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SELECT COUNT(*) FROM RETAIL360_SILVER.CUSTOMER_DATA.DIM_CUSTOMERS WHERE EMAIL LIKE '%@%'"
     },
     {
       "id": "SILVER-009",
       "category": "silver_layer",
       "description": "Implement phone standardization in DIM_CUSTOMERS",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SELECT DISTINCT LENGTH(PHONE) FROM RETAIL360_SILVER.CUSTOMER_DATA.DIM_CUSTOMERS"
     },
     {
       "id": "SILVER-010",
       "category": "silver_layer",
       "description": "Implement deduplication logic for customers",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SELECT COUNT(DISTINCT CUSTOMER_ID) = COUNT(*) FROM RETAIL360_SILVER.CUSTOMER_DATA.DIM_CUSTOMERS"
     },
     {
       "id": "SILVER-011",
       "category": "silver_layer",
       "description": "Create stored procedure for Silver customer transformation",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SHOW PROCEDURES LIKE 'TRANSFORM_CUSTOMERS'"
     },
     {
       "id": "SILVER-012",
       "category": "silver_layer",
       "description": "Create stored procedure for Silver order transformation",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SHOW PROCEDURES LIKE 'TRANSFORM_ORDERS'"
     },
     {
       "id": "SILVER-013",
       "category": "silver_layer",
       "description": "Create stored procedure for Silver product transformation",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SHOW PROCEDURES LIKE 'TRANSFORM_PRODUCTS'"
     },
     {
       "id": "SILVER-014",
       "category": "silver_layer",
       "description": "Create incremental load table for DIM_CUSTOMERS",
-      "passes": false,
+      "passes": true,
       "sql_validation": "DESC TABLE RETAIL360_SILVER.CUSTOMER_DATA.DIM_CUSTOMERS_TBL"
     },
     {
       "id": "SILVER-015",
       "category": "silver_layer",
       "description": "Create incremental load table for FACT_ORDERS",
-      "passes": false,
+      "passes": true,
       "sql_validation": "DESC TABLE RETAIL360_SILVER.ORDER_DATA.FACT_ORDERS_TBL"
     },
     {
       "id": "SILVER-016",
       "category": "silver_layer",
       "description": "Create Task for customer transformation (triggered by Bronze stream)",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SHOW TASKS LIKE 'TASK_TRANSFORM_CUSTOMERS'"
     },
     {
       "id": "SILVER-017",
       "category": "silver_layer",
       "description": "Create Task for order transformation (triggered by Bronze stream)",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SHOW TASKS LIKE 'TASK_TRANSFORM_ORDERS'"
     },
     {
       "id": "SILVER-018",
       "category": "silver_layer",
       "description": "Create Task for product transformation (triggered by Bronze stream)",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SHOW TASKS LIKE 'TASK_TRANSFORM_PRODUCTS'"
     },
     {
       "id": "SILVER-019",
       "category": "silver_layer",
       "description": "Test customer transformation task execution",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SELECT COUNT(*) FROM RETAIL360_SILVER.CUSTOMER_DATA.DIM_CUSTOMERS_TBL"
     },
     {
       "id": "SILVER-020",
       "category": "silver_layer",
       "description": "Test order transformation task execution",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SELECT COUNT(*) FROM RETAIL360_SILVER.ORDER_DATA.FACT_ORDERS_TBL"
     },
     {
       "id": "SILVER-021",
       "category": "silver_layer",
       "description": "Verify data quality rules applied in Silver layer",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SELECT COUNT(*) FROM RETAIL360_SILVER.CUSTOMER_DATA.DIM_CUSTOMERS_TBL WHERE EMAIL IS NULL"
     },
     {
       "id": "SILVER-022",
       "category": "silver_layer",
       "description": "Verify referential integrity between orders and customers",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SELECT COUNT(*) FROM RETAIL360_SILVER.ORDER_DATA.FACT_ORDERS_TBL o WHERE NOT EXISTS (SELECT 1 FROM RETAIL360_SILVER.CUSTOMER_DATA.DIM_CUSTOMERS_TBL c WHERE c.CUSTOMER_ID = o.CUSTOMER_ID)"
     },
     {
       "id": "SILVER-023",
       "category": "silver_layer",
       "description": "Create metadata table to track Silver layer transformations",
-      "passes": false,
+      "passes": true,
       "sql_validation": "DESC TABLE RETAIL360_SILVER.METADATA.TRANSFORMATION_LOG"
     },
     {
       "id": "SILVER-024",
       "category": "silver_layer",
       "description": "Implement SCD Type 2 for DIM_CUSTOMERS (optional)",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SELECT COUNT(*) FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME='DIM_CUSTOMERS_TBL' AND COLUMN_NAME IN ('VALID_FROM', 'VALID_TO')"
     },
     {
       "id": "SILVER-025",
       "category": "silver_layer",
       "description": "Create data quality check procedure for Silver layer",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SHOW PROCEDURES LIKE 'CHECK_SILVER_DATA_QUALITY'"
     },
     {
       "id": "SILVER-026",
       "category": "silver_layer",
       "description": "Verify all Silver tables populated with data",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SELECT COUNT(*) > 0 FROM RETAIL360_SILVER.CUSTOMER_DATA.DIM_CUSTOMERS_TBL"
     },
     {
       "id": "SILVER-027",
       "category": "silver_layer",
       "description": "Create view for order value calculations",
-      "passes": false,
+      "passes": true,
       "sql_validation": "DESC VIEW RETAIL360_SILVER.ORDER_DATA.VW_ORDER_VALUES"
     },
     {
       "id": "SILVER-028",
       "category": "silver_layer",
       "description": "Create view for customer order history",
-      "passes": false,
+      "passes": true,
       "sql_validation": "DESC VIEW RETAIL360_SILVER.CUSTOMER_DATA.VW_CUSTOMER_ORDER_HISTORY"
     },
     {
       "id": "SILVER-029",
       "category": "silver_layer",
       "description": "Test incremental processing with new Bronze data",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SELECT SYSTEM$STREAM_HAS_DATA('RETAIL360_RAW.LANDING.RAW_CUSTOMERS_STREAM')"
     },
     {
       "id": "SILVER-030",
       "category": "silver_layer",
       "description": "Verify timestamp tracking in Silver tables",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SELECT COUNT(*) FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA='CUSTOMER_DATA' AND COLUMN_NAME='LAST_UPDATED_TS'"
     },
     {
       "id": "SILVER-031",
       "category": "silver_layer",
       "description": "Create aggregated product category table",
-      "passes": false,
+      "passes": true,
       "sql_validation": "DESC TABLE RETAIL360_SILVER.PRODUCT_DATA.PRODUCT_CATEGORIES"
     },
     {
       "id": "SILVER-032",
       "category": "silver_layer",
       "description": "Create customer segmentation base view",
-      "passes": false,
+      "passes": true,
       "sql_validation": "DESC VIEW RETAIL360_SILVER.CUSTOMER_DATA.VW_CUSTOMER_SEGMENTS"
     },
     {
       "id": "SILVER-033",
       "category": "silver_layer",
       "description": "Implement order status normalization",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SELECT DISTINCT ORDER_STATUS FROM RETAIL360_SILVER.ORDER_DATA.FACT_ORDERS_TBL"
     },
     {
       "id": "SILVER-034",
       "category": "silver_layer",
       "description": "Create currency standardization logic (if multi-currency)",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SELECT DISTINCT CURRENCY FROM RETAIL360_SILVER.ORDER_DATA.FACT_ORDERS_TBL"
     },
     {
       "id": "SILVER-035",
       "category": "silver_layer",
       "description": "Verify all Silver layer transformations complete successfully",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SELECT COUNT(*) FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_SCHEMA IN ('CUSTOMER_DATA', 'ORDER_DATA', 'PRODUCT_DATA')"
     },
     {
       "id": "GOLD-001",
       "category": "gold_layer",
       "description": "Create RETAIL360_GOLD.ANALYTICS schema",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SHOW SCHEMAS IN DATABASE RETAIL360_GOLD"
     },
     {
       "id": "GOLD-002",
       "category": "gold_layer",
       "description": "Create CUSTOMER_360 view/table with all customer attributes",
-      "passes": false,
+      "passes": true,
       "sql_validation": "DESC VIEW RETAIL360_GOLD.ANALYTICS.CUSTOMER_360"
     },
     {
       "id": "GOLD-003",
       "category": "gold_layer",
       "description": "Add RFM scores to CUSTOMER_360 (Recency, Frequency, Monetary)",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SELECT COUNT(*) FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME='CUSTOMER_360' AND COLUMN_NAME IN ('RFM_RECENCY', 'RFM_FREQUENCY', 'RFM_MONETARY')"
     },
     {
