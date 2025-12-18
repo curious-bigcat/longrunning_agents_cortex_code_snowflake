@@ -691,7 +691,7 @@
       "id": "GOLD-022",
       "category": "gold_layer",
       "description": "Add preferred_product_category to CUSTOMER_360",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SELECT COUNT(DISTINCT PREFERRED_PRODUCT_CATEGORY) FROM RETAIL360_GOLD.ANALYTICS.CUSTOMER_360"
     },
     {
