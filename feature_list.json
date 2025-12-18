@@ -726,7 +726,7 @@
       "id": "GOLD-027",
       "category": "gold_layer",
       "description": "Create customer tenure calculation",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SELECT AVG(CUSTOMER_TENURE_DAYS) FROM RETAIL360_GOLD.ANALYTICS.CUSTOMER_360"
     },
     {
