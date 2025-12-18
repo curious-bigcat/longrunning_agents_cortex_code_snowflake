@@ -19,105 +19,105 @@
       "id": "INFRA-001",
       "category": "infrastructure",
       "description": "Create RETAIL360_RAW database",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SHOW DATABASES LIKE 'RETAIL360_RAW'"
     },
     {
       "id": "INFRA-002",
       "category": "infrastructure",
       "description": "Create RETAIL360_RAW.LANDING schema",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SHOW SCHEMAS IN DATABASE RETAIL360_RAW"
     },
     {
       "id": "INFRA-003",
       "category": "infrastructure",
       "description": "Create RETAIL360_SILVER database",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SHOW DATABASES LIKE 'RETAIL360_SILVER'"
     },
     {
       "id": "INFRA-004",
       "category": "infrastructure",
       "description": "Create RETAIL360_GOLD database",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SHOW DATABASES LIKE 'RETAIL360_GOLD'"
     },
     {
       "id": "INFRA-005",
       "category": "infrastructure",
       "description": "Create RETAIL360_ML database for ML models",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SHOW DATABASES LIKE 'RETAIL360_ML'"
     },
     {
       "id": "INFRA-006",
       "category": "infrastructure",
       "description": "Create RETAIL360_ML.MODELS schema",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SHOW SCHEMAS IN DATABASE RETAIL360_ML"
     },
     {
       "id": "INFRA-007",
       "category": "infrastructure",
       "description": "Create RETAIL360_GOLD.ANALYTICS schema",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SHOW SCHEMAS IN DATABASE RETAIL360_GOLD"
     },
     {
       "id": "INFRA-008",
       "category": "infrastructure",
       "description": "Create RETAIL360_GOLD.ML_FEATURES schema",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SHOW SCHEMAS IN DATABASE RETAIL360_GOLD"
     },
     {
       "id": "INFRA-009",
       "category": "infrastructure",
       "description": "Create stage @RETAIL360_RAW.LANDING.DOCS for documents",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SHOW STAGES IN RETAIL360_RAW.LANDING"
     },
     {
       "id": "INFRA-010",
       "category": "infrastructure",
       "description": "Create stage @RETAIL360_RAW.LANDING.CODE_STAGE for Python code",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SHOW STAGES IN RETAIL360_RAW.LANDING"
     },
     {
       "id": "INFRA-011",
       "category": "infrastructure",
       "description": "Create stage @RETAIL360_GOLD.ANALYTICS.SEMANTIC_MODELS",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SHOW STAGES IN RETAIL360_GOLD.ANALYTICS"
     },
     {
       "id": "INFRA-012",
       "category": "infrastructure",
       "description": "Create COMPUTE_WH warehouse (if not exists)",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SHOW WAREHOUSES LIKE 'COMPUTE_WH'"
     },
     {
       "id": "INFRA-013",
       "category": "infrastructure",
       "description": "Create ANALYTICS_WH warehouse for analytics workloads",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SHOW WAREHOUSES LIKE 'ANALYTICS_WH'"
     },
     {
       "id": "INFRA-014",
       "category": "infrastructure",
       "description": "Create ML_WH warehouse for ML training",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SHOW WAREHOUSES LIKE 'ML_WH'"
     },
     {
       "id": "INFRA-015",
       "category": "infrastructure",
       "description": "Verify all databases, schemas, stages, and warehouses are accessible",
-      "passes": false,
+      "passes": true,
       "sql_validation": "USE WAREHOUSE COMPUTE_WH; USE DATABASE RETAIL360_RAW;"
     },
     {
