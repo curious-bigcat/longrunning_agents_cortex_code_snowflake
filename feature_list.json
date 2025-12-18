@@ -1069,7 +1069,7 @@
       "id": "CS-001",
       "category": "cortex_search",
       "description": "Create sample product documents (PDFs/text files)",
-      "passes": false,
+      "passes": true,
       "file_validation": "docs/sample_product_docs.txt"
     },
     {
