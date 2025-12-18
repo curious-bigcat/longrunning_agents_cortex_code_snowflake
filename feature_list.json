@@ -656,35 +656,35 @@
       "id": "GOLD-017",
       "category": "gold_layer",
       "description": "Test CUSTOMER_360 with sample queries",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SELECT COUNT(*) FROM RETAIL360_GOLD.ANALYTICS.CUSTOMER_360 WHERE TOTAL_ORDERS > 0"
     },
     {
       "id": "GOLD-018",
       "category": "gold_layer",
       "description": "Verify CUSTOMER_360 has all required metrics",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SELECT COUNT(*) >= 10 FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME='CUSTOMER_360'"
     },
     {
       "id": "GOLD-019",
       "category": "gold_layer",
       "description": "Create CUSTOMER_PURCHASE_BEHAVIOR view",
-      "passes": false,
+      "passes": true,
       "sql_validation": "DESC VIEW RETAIL360_GOLD.ANALYTICS.CUSTOMER_PURCHASE_BEHAVIOR"
     },
     {
       "id": "GOLD-020",
       "category": "gold_layer",
       "description": "Create PRODUCT_CATEGORY_ANALYSIS view",
-      "passes": false,
+      "passes": true,
       "sql_validation": "DESC VIEW RETAIL360_GOLD.ANALYTICS.PRODUCT_CATEGORY_ANALYSIS"
     },
     {
       "id": "GOLD-021",
       "category": "gold_layer",
       "description": "Add engagement_score to CUSTOMER_360",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SELECT AVG(ENGAGEMENT_SCORE) FROM RETAIL360_GOLD.ANALYTICS.CUSTOMER_360"
     },
     {
