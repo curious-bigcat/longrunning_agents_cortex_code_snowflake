@@ -782,42 +782,42 @@
       "id": "GOLD-035",
       "category": "gold_layer",
       "description": "Materialize CUSTOMER_360 as table (if using views)",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SELECT TABLE_TYPE FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_NAME='CUSTOMER_360'"
     },
     {
       "id": "GOLD-036",
       "category": "gold_layer",
       "description": "Create indexes/clustering keys on CUSTOMER_360",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SHOW TABLES LIKE 'CUSTOMER_360'"
     },
     {
       "id": "GOLD-037",
       "category": "gold_layer",
       "description": "Test Gold layer query performance",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SELECT COUNT(*) FROM RETAIL360_GOLD.ANALYTICS.CUSTOMER_360"
     },
     {
       "id": "GOLD-038",
       "category": "gold_layer",
       "description": "Create documentation for Gold layer metrics",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SELECT COUNT(*) FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_SCHEMA='ANALYTICS' AND COMMENT IS NOT NULL"
     },
     {
       "id": "GOLD-039",
       "category": "gold_layer",
       "description": "Verify all Gold aggregations have data",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SELECT COUNT(*) FROM RETAIL360_GOLD.ANALYTICS.SALES_SUMMARY"
     },
     {
       "id": "GOLD-040",
       "category": "gold_layer",
       "description": "Verify Gold layer complete and ready for ML",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SELECT COUNT(*) >= 5 FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_SCHEMA='ANALYTICS'"
     },
     {
