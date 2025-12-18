@@ -712,7 +712,7 @@
       "id": "GOLD-025",
       "category": "gold_layer",
       "description": "Create KPI dashboard aggregation table",
-      "passes": false,
+      "passes": true,
       "sql_validation": "DESC TABLE RETAIL360_GOLD.ANALYTICS.KPI_DASHBOARD"
     },
     {
