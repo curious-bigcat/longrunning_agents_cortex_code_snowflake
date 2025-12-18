@@ -852,14 +852,14 @@
       "id": "ML-005",
       "category": "ml_pipeline",
       "description": "Generate training dataset with features and labels",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SELECT COUNT(*) FROM RETAIL360_GOLD.ML_FEATURES.TRAINING_DATA"
     },
     {
       "id": "ML-006",
       "category": "ml_pipeline",
       "description": "Split training data into train/test sets",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SELECT COUNT(*) FROM RETAIL360_GOLD.ML_FEATURES.TRAIN_SET"
     },
     {
