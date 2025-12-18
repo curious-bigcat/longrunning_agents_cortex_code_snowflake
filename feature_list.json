@@ -754,7 +754,7 @@
       "id": "GOLD-031",
       "category": "gold_layer",
       "description": "Create time-of-day purchase patterns view",
-      "passes": false,
+      "passes": true,
       "sql_validation": "DESC VIEW RETAIL360_GOLD.ANALYTICS.PURCHASE_PATTERNS_TIME"
     },
     {
