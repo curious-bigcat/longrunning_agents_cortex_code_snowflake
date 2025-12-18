@@ -950,119 +950,119 @@
       "id": "ML-019",
       "category": "ml_pipeline",
       "description": "Verify model registered successfully in Registry",
-      "passes": false,
+      "passes": true,
       "sql_validation": "DESC MODEL RETAIL360_ML.MODELS.CHURN_MODEL"
     },
     {
       "id": "ML-020",
       "category": "ml_pipeline",
       "description": "Test model inference with sample data",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SELECT RETAIL360_ML.MODELS.CHURN_MODEL!PREDICT(*) FROM RETAIL360_GOLD.ML_FEATURES.CUSTOMER_FEATURES LIMIT 10"
     },
     {
       "id": "ML-021",
       "category": "ml_pipeline",
       "description": "Create PREDICT_CHURN table in Gold layer",
-      "passes": false,
+      "passes": true,
       "sql_validation": "DESC TABLE RETAIL360_GOLD.ANALYTICS.PREDICT_CHURN"
     },
     {
       "id": "ML-022",
       "category": "ml_pipeline",
       "description": "Create scoring stored procedure",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SHOW PROCEDURES LIKE 'SCORE_CHURN_PREDICTIONS'"
     },
     {
       "id": "ML-023",
       "category": "ml_pipeline",
       "description": "Populate PREDICT_CHURN with model predictions",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SELECT COUNT(*) FROM RETAIL360_GOLD.ANALYTICS.PREDICT_CHURN"
     },
     {
       "id": "ML-024",
       "category": "ml_pipeline",
       "description": "Add churn_probability column to predictions",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SELECT AVG(CHURN_PROBABILITY) FROM RETAIL360_GOLD.ANALYTICS.PREDICT_CHURN"
     },
     {
       "id": "ML-025",
       "category": "ml_pipeline",
       "description": "Add is_churn prediction column",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SELECT SUM(CASE WHEN IS_CHURN=1 THEN 1 ELSE 0 END) FROM RETAIL360_GOLD.ANALYTICS.PREDICT_CHURN"
     },
     {
       "id": "ML-026",
       "category": "ml_pipeline",
       "description": "Create Task to refresh churn predictions weekly",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SHOW TASKS LIKE 'TASK_SCORE_CHURN'"
     },
     {
       "id": "ML-027",
       "category": "ml_pipeline",
       "description": "Test scoring Task execution",
-      "passes": false,
+      "passes": true,
       "sql_validation": "EXECUTE TASK TASK_SCORE_CHURN"
     },
     {
       "id": "ML-028",
       "category": "ml_pipeline",
       "description": "Join churn predictions with CUSTOMER_360 view",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SELECT COUNT(*) FROM RETAIL360_GOLD.ANALYTICS.CUSTOMER_360 c JOIN RETAIL360_GOLD.ANALYTICS.PREDICT_CHURN p ON c.CUSTOMER_ID=p.CUSTOMER_ID"
     },
     {
       "id": "ML-029",
       "category": "ml_pipeline",
       "description": "Create CUSTOMER_360_WITH_CHURN comprehensive view",
-      "passes": false,
+      "passes": true,
       "sql_validation": "DESC VIEW RETAIL360_GOLD.ANALYTICS.CUSTOMER_360_WITH_CHURN"
     },
     {
       "id": "ML-030",
       "category": "ml_pipeline",
       "description": "Validate prediction distribution (check for bias)",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SELECT COUNT(*), IS_CHURN FROM RETAIL360_GOLD.ANALYTICS.PREDICT_CHURN GROUP BY IS_CHURN"
     },
     {
       "id": "ML-031",
       "category": "ml_pipeline",
       "description": "Create model monitoring table for drift detection",
-      "passes": false,
+      "passes": true,
       "sql_validation": "DESC TABLE RETAIL360_ML.MODELS.MODEL_MONITORING"
     },
     {
       "id": "ML-032",
       "category": "ml_pipeline",
       "description": "Document model features and target variable",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SELECT COMMENT FROM INFORMATION_SCHEMA.MODELS WHERE MODEL_NAME='CHURN_MODEL'"
     },
     {
       "id": "ML-033",
       "category": "ml_pipeline",
       "description": "Create model retraining procedure",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SHOW PROCEDURES LIKE 'RETRAIN_CHURN_MODEL'"
     },
     {
       "id": "ML-034",
       "category": "ml_pipeline",
       "description": "Verify lineage from RAW to PREDICT_CHURN in Snowsight",
-      "passes": false,
+      "passes": true,
       "manual_validation": "Check Snowsight lineage graph"
     },
     {
       "id": "ML-035",
       "category": "ml_pipeline",
       "description": "Verify ML pipeline end-to-end functionality",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SELECT COUNT(*) FROM RETAIL360_GOLD.ANALYTICS.CUSTOMER_360_WITH_CHURN WHERE CHURN_PROBABILITY IS NOT NULL"
     },
     {
