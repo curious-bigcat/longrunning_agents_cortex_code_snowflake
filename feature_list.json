@@ -824,7 +824,7 @@
       "id": "ML-001",
       "category": "ml_pipeline",
       "description": "Create RETAIL360_GOLD.ML_FEATURES schema",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SHOW SCHEMAS IN DATABASE RETAIL360_GOLD"
     },
     {
