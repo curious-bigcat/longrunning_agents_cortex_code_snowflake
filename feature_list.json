@@ -1090,7 +1090,7 @@
       "id": "CS-004",
       "category": "cortex_search",
       "description": "Create Cortex Search Service on documents",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SHOW CORTEX SEARCH SERVICES IN RETAIL360_RAW.LANDING"
     },
     {
