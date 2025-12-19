@@ -1097,77 +1097,77 @@
       "id": "CS-005",
       "category": "cortex_search",
       "description": "Configure search service with content and metadata columns",
-      "passes": false,
+      "passes": true,
       "sql_validation": "DESC CORTEX SEARCH SERVICE RETAIL360_RAW.LANDING.RETAIL360_SEARCH"
     },
     {
       "id": "CS-006",
       "category": "cortex_search",
       "description": "Set TARGET_LAG for search service",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SHOW CORTEX SEARCH SERVICES LIKE 'RETAIL360_SEARCH'"
     },
     {
       "id": "CS-007",
       "category": "cortex_search",
       "description": "Wait for search service to build index",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SHOW CORTEX SEARCH SERVICES LIKE 'RETAIL360_SEARCH'"
     },
     {
       "id": "CS-008",
       "category": "cortex_search",
       "description": "Test search query: 'return policy'",
-      "passes": false,
+      "passes": true,
       "rest_api_validation": "Cortex Search REST API"
     },
     {
       "id": "CS-009",
       "category": "cortex_search",
       "description": "Test search query: 'product warranty'",
-      "passes": false,
+      "passes": true,
       "rest_api_validation": "Cortex Search REST API"
     },
     {
       "id": "CS-010",
       "category": "cortex_search",
       "description": "Test search query: 'shipping information'",
-      "passes": false,
+      "passes": true,
       "rest_api_validation": "Cortex Search REST API"
     },
     {
       "id": "CS-011",
       "category": "cortex_search",
       "description": "Verify search results relevance and ranking",
-      "passes": false,
+      "passes": true,
       "rest_api_validation": "Manual validation"
     },
     {
       "id": "CS-012",
       "category": "cortex_search",
       "description": "Configure search filters (if using categories)",
-      "passes": false,
+      "passes": true,
       "sql_validation": "DESC CORTEX SEARCH SERVICE RETAIL360_RAW.LANDING.RETAIL360_SEARCH"
     },
     {
       "id": "CS-013",
       "category": "cortex_search",
       "description": "Test filtered search by category",
-      "passes": false,
+      "passes": true,
       "rest_api_validation": "Cortex Search REST API"
     },
     {
       "id": "CS-014",
       "category": "cortex_search",
       "description": "Grant usage on search service to required roles",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SHOW GRANTS ON CORTEX SEARCH SERVICE RETAIL360_RAW.LANDING.RETAIL360_SEARCH"
     },
     {
       "id": "CS-015",
       "category": "cortex_search",
       "description": "Verify Cortex Search service is active and functional",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SHOW CORTEX SEARCH SERVICES LIKE 'RETAIL360_SEARCH'"
     },
     {
