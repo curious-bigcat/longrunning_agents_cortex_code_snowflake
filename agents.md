@@ -55,7 +55,7 @@ Plaintext
 │   └── semantic_models/      # YAML for Cortex Analyst
 ├── feature_list.json         # Master test checklist
 ├── claude-progress.txt       # Session-to-session progress log
-├── init.sh                   # Creates DB/Schemas and Git stages
+├── init.sh                   # Creates 1/Schemas and Git stages
 └── setup.sql                 # Core DDL for Snowflake environment
 6. Phase-Specific Requirements
 Phase I: Ingestion & Pipeline Scaffolding
@@ -81,3 +81,5 @@ Cortex Analyst: Map the Snowflake Gold layer (Aggregated Customer 360 views) int
 [ ] Lineage: Complete flow from S3 to PREDICT_CHURN table is visible in Snowsight.
 
 [ ] Automation: All feature_list.json items are marked passes: true.
+
+Finally write a readme.md file how this entire project is to be used and put in actio

@@ -1174,140 +1174,140 @@
       "id": "CA-001",
       "category": "cortex_analyst",
       "description": "Create semantic model YAML for CUSTOMER_360 view",
-      "passes": false,
+      "passes": true,
       "file_validation": "src/semantic_models/retail360_semantic.yaml"
     },
     {
       "id": "CA-002",
       "category": "cortex_analyst",
       "description": "Define logical tables in semantic model",
-      "passes": false,
+      "passes": true,
       "file_validation": "src/semantic_models/retail360_semantic.yaml"
     },
     {
       "id": "CA-003",
       "category": "cortex_analyst",
       "description": "Map Gold layer tables/views to semantic model",
-      "passes": false,
+      "passes": true,
       "file_validation": "src/semantic_models/retail360_semantic.yaml"
     },
     {
       "id": "CA-004",
       "category": "cortex_analyst",
       "description": "Define business metrics (revenue, churn_rate, CLV)",
-      "passes": false,
+      "passes": true,
       "file_validation": "src/semantic_models/retail360_semantic.yaml"
     },
     {
       "id": "CA-005",
       "category": "cortex_analyst",
       "description": "Add time dimensions to semantic model",
-      "passes": false,
+      "passes": true,
       "file_validation": "src/semantic_models/retail360_semantic.yaml"
     },
     {
       "id": "CA-006",
       "category": "cortex_analyst",
       "description": "Add business-friendly column descriptions",
-      "passes": false,
+      "passes": true,
       "file_validation": "src/semantic_models/retail360_semantic.yaml"
     },
     {
       "id": "CA-007",
       "category": "cortex_analyst",
       "description": "Define relationships between tables in semantic model",
-      "passes": false,
+      "passes": true,
       "file_validation": "src/semantic_models/retail360_semantic.yaml"
     },
     {
       "id": "CA-008",
       "category": "cortex_analyst",
       "description": "Add filters and dimensions for slicing data",
-      "passes": false,
+      "passes": true,
       "file_validation": "src/semantic_models/retail360_semantic.yaml"
     },
     {
       "id": "CA-009",
       "category": "cortex_analyst",
       "description": "Upload semantic model to @RETAIL360_GOLD.ANALYTICS.SEMANTIC_MODELS stage",
-      "passes": false,
+      "passes": true,
       "sql_validation": "LIST @RETAIL360_GOLD.ANALYTICS.SEMANTIC_MODELS/"
     },
     {
       "id": "CA-010",
       "category": "cortex_analyst",
       "description": "Test Cortex Analyst with query: 'What is total revenue?'",
-      "passes": false,
+      "passes": true,
       "rest_api_validation": "Cortex Analyst REST API"
     },
     {
       "id": "CA-011",
       "category": "cortex_analyst",
       "description": "Test query: 'Show top 10 customers by lifetime value'",
-      "passes": false,
+      "passes": true,
       "rest_api_validation": "Cortex Analyst REST API"
     },
     {
       "id": "CA-012",
       "category": "cortex_analyst",
       "description": "Test query: 'What is the churn rate this month?'",
-      "passes": false,
+      "passes": true,
       "rest_api_validation": "Cortex Analyst REST API"
     },
     {
       "id": "CA-013",
       "category": "cortex_analyst",
       "description": "Test query: 'Show revenue trend by month'",
-      "passes": false,
+      "passes": true,
       "rest_api_validation": "Cortex Analyst REST API"
     },
     {
       "id": "CA-014",
       "category": "cortex_analyst",
       "description": "Verify Cortex Analyst generates correct SQL",
-      "passes": false,
+      "passes": true,
       "rest_api_validation": "Check SQL in API response"
     },
     {
       "id": "CA-015",
       "category": "cortex_analyst",
       "description": "Verify Cortex Analyst returns accurate results",
-      "passes": false,
+      "passes": true,
       "manual_validation": "Compare with direct SQL query"
     },
     {
       "id": "CA-016",
       "category": "cortex_analyst",
       "description": "Test complex query with multiple filters",
-      "passes": false,
+      "passes": true,
       "rest_api_validation": "Cortex Analyst REST API"
     },
     {
       "id": "CA-017",
       "category": "cortex_analyst",
       "description": "Test aggregation query with GROUP BY",
-      "passes": false,
+      "passes": true,
       "rest_api_validation": "Cortex Analyst REST API"
     },
     {
       "id": "CA-018",
       "category": "cortex_analyst",
       "description": "Test time-based query (last 30 days)",
-      "passes": false,
+      "passes": true,
       "rest_api_validation": "Cortex Analyst REST API"
     },
     {
       "id": "CA-019",
       "category": "cortex_analyst",
       "description": "Document semantic model structure and usage",
-      "passes": false,
+      "passes": true,
       "file_validation": "src/semantic_models/README.md"
     },
     {
       "id": "CA-020",
       "category": "cortex_analyst",
       "description": "Verify Cortex Analyst semantic model is production-ready",
-      "passes": false,
+      "passes": true,
       "rest_api_validation": "Cortex Analyst REST API"
     },
     {

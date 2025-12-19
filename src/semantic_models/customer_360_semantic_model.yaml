@@ -1,0 +1,513 @@
+name: customer_360_analytics
+description: >
+  Semantic model for Retail360 customer analytics enabling natural language queries 
+  about customer behavior, segmentation, RFM analysis, and customer lifetime value.
+  Covers demographics, purchase patterns, engagement metrics, and churn analysis.
+
+tables:
+  - name: customers
+    description: >
+      Comprehensive customer 360 view with demographics, purchase history, RFM scores,
+      segmentation, and behavioral metrics for all retail customers.
+    
+    base_table:
+      database: RETAIL360_GOLD
+      schema: ANALYTICS
+      table: CUSTOMER_360
+    
+    primary_key:
+      columns:
+        - CUSTOMER_ID
+    
+    dimensions:
+      - name: customer_id
+        synonyms:
+          - "customer number"
+          - "customer identifier"
+          - "cust id"
+        description: Unique identifier for each customer
+        expr: customers.CUSTOMER_ID
+        data_type: NUMBER
+        unique: true
+      
+      - name: customer_uuid
+        synonyms:
+          - "customer guid"
+          - "unique customer id"
+        description: Universal unique identifier for customer across systems
+        expr: customers.CUSTOMER_UUID
+        data_type: TEXT
+        unique: true
+      
+      - name: customer_name
+        synonyms:
+          - "full name"
+          - "customer full name"
+        description: Customer's full name combining first and last name
+        expr: CONCAT(customers.FIRST_NAME, ' ', customers.LAST_NAME)
+        data_type: TEXT
+        unique: false
+      
+      - name: first_name
+        description: Customer's first name
+        expr: customers.FIRST_NAME
+        data_type: TEXT
+        unique: false
+      
+      - name: last_name
+        synonyms:
+          - "surname"
+          - "family name"
+        description: Customer's last name
+        expr: customers.LAST_NAME
+        data_type: TEXT
+        unique: false
+      
+      - name: email
+        synonyms:
+          - "email address"
+          - "customer email"
+        description: Customer's email address for contact
+        expr: customers.EMAIL
+        data_type: TEXT
+        unique: true
+      
+      - name: city
+        synonyms:
+          - "customer city"
+          - "location city"
+        description: City where customer is located
+        expr: customers.CITY
+        data_type: TEXT
+        unique: false
+        sample_values:
+          - "New York"
+          - "Los Angeles"
+          - "Chicago"
+          - "Houston"
+          - "Phoenix"
+      
+      - name: state
+        synonyms:
+          - "customer state"
+          - "province"
+        description: State or province where customer is located
+        expr: customers.STATE
+        data_type: TEXT
+        unique: false
+        sample_values:
+          - "California"
+          - "Texas"
+          - "New York"
+          - "Florida"
+          - "Illinois"
+      
+      - name: zip_code
+        synonyms:
+          - "postal code"
+          - "zipcode"
+        description: Postal ZIP code for customer address
+        expr: customers.ZIP_CODE
+        data_type: TEXT
+        unique: false
+      
+      - name: country
+        synonyms:
+          - "customer country"
+          - "nation"
+        description: Country where customer is located
+        expr: customers.COUNTRY
+        data_type: TEXT
+        unique: false
+        sample_values:
+          - "United States"
+          - "Canada"
+      
+      - name: customer_segment
+        synonyms:
+          - "segment"
+          - "customer group"
+          - "customer type"
+        description: >
+          Business segment classification: Champions (best customers), 
+          Loyal (frequent buyers), At Risk (declining activity), 
+          Lost (inactive), New (recent signups), Potential (moderate activity)
+        expr: customers.CUSTOMER_SEGMENT
+        data_type: TEXT
+        unique: false
+        sample_values:
+          - "Champions"
+          - "Loyal"
+          - "At Risk"
+          - "Lost"
+          - "New"
+          - "Potential"
+        is_enum: true
+      
+      - name: rfm_segment
+        synonyms:
+          - "RFM classification"
+          - "customer RFM group"
+        description: RFM-based segmentation combining recency, frequency, and monetary scores
+        expr: customers.RFM_SEGMENT
+        data_type: TEXT
+        unique: false
+      
+      - name: customer_status
+        synonyms:
+          - "status"
+          - "account status"
+        description: Current status of customer account (Active, Inactive, Churned)
+        expr: customers.CUSTOMER_STATUS
+        data_type: TEXT
+        unique: false
+        sample_values:
+          - "Active"
+          - "Inactive"
+          - "Churned"
+        is_enum: true
+      
+      - name: preferred_product_category
+        synonyms:
+          - "favorite category"
+          - "top product category"
+          - "most purchased category"
+        description: Product category customer purchases most frequently
+        expr: customers.PREFERRED_PRODUCT_CATEGORY
+        data_type: TEXT
+        unique: false
+    
+    time_dimensions:
+      - name: registration_date
+        synonyms:
+          - "signup date"
+          - "account creation date"
+          - "joined date"
+        description: Date when customer registered their account (UTC timezone)
+        expr: customers.REGISTRATION_DATE
+        data_type: TIMESTAMP
+        unique: false
+      
+      - name: date_of_birth
+        synonyms:
+          - "birthday"
+          - "DOB"
+          - "birth date"
+        description: Customer's date of birth
+        expr: customers.DATE_OF_BIRTH
+        data_type: DATE
+        unique: false
+      
+      - name: first_order_date
+        synonyms:
+          - "first purchase date"
+          - "initial order date"
+        description: Date of customer's first order (UTC timezone)
+        expr: customers.FIRST_ORDER_DATE
+        data_type: TIMESTAMP
+        unique: false
+      
+      - name: last_order_date
+        synonyms:
+          - "most recent order date"
+          - "latest purchase date"
+          - "last purchase"
+        description: Date of customer's most recent order (UTC timezone)
+        expr: customers.LAST_ORDER_DATE
+        data_type: TIMESTAMP
+        unique: false
+      
+      - name: last_updated
+        synonyms:
+          - "last refresh"
+          - "updated at"
+        description: Timestamp when customer record was last updated (local timezone)
+        expr: customers.LAST_UPDATED_TS
+        data_type: TIMESTAMP
+        unique: false
+    
+    facts:
+      - name: customer_age
+        synonyms:
+          - "age"
+          - "years old"
+        description: Customer's current age in years
+        expr: customers.CUSTOMER_AGE
+        data_type: NUMBER
+      
+      - name: total_orders
+        synonyms:
+          - "order count"
+          - "number of orders"
+          - "orders placed"
+        description: Total number of orders placed by customer
+        expr: customers.TOTAL_ORDERS
+        data_type: NUMBER
+      
+      - name: total_spent
+        synonyms:
+          - "total spend"
+          - "lifetime spend"
+          - "total purchase amount"
+        description: Total amount spent by customer across all orders
+        expr: customers.TOTAL_SPENT
+        data_type: NUMBER
+      
+      - name: average_order_value
+        synonyms:
+          - "AOV"
+          - "avg order size"
+          - "mean order value"
+        description: Average value per order for this customer
+        expr: customers.AVERAGE_ORDER_VALUE
+        data_type: NUMBER
+      
+      - name: customer_lifetime_value
+        synonyms:
+          - "CLV"
+          - "LTV"
+          - "lifetime value"
+          - "customer value"
+        description: Predicted or calculated lifetime value of customer
+        expr: customers.CUSTOMER_LIFETIME_VALUE
+        data_type: NUMBER
+      
+      - name: days_since_registration
+        synonyms:
+          - "account age in days"
+          - "days since signup"
+        description: Number of days since customer registered
+        expr: customers.DAYS_SINCE_REGISTRATION
+        data_type: NUMBER
+      
+      - name: days_since_last_purchase
+        synonyms:
+          - "days since last order"
+          - "recency in days"
+          - "days inactive"
+        description: Number of days since customer's most recent purchase
+        expr: customers.DAYS_SINCE_LAST_PURCHASE
+        data_type: NUMBER
+      
+      - name: customer_tenure_days
+        synonyms:
+          - "tenure"
+          - "customer lifetime days"
+          - "days as customer"
+        description: Number of days customer has been active (first to last order)
+        expr: customers.CUSTOMER_TENURE_DAYS
+        data_type: NUMBER
+      
+      - name: avg_days_between_orders
+        synonyms:
+          - "purchase frequency"
+          - "order interval"
+          - "days between purchases"
+        description: Average number of days between customer orders
+        expr: customers.AVG_DAYS_BETWEEN_ORDERS
+        data_type: NUMBER
+      
+      - name: return_rate
+        synonyms:
+          - "cancellation rate"
+          - "order return percentage"
+        description: Percentage of orders that were returned or cancelled
+        expr: customers.RETURN_RATE
+        data_type: NUMBER
+      
+      - name: months_active
+        synonyms:
+          - "active months"
+          - "months with orders"
+        description: Number of distinct months customer has placed orders
+        expr: customers.MONTHS_ACTIVE
+        data_type: NUMBER
+      
+      - name: rfm_recency
+        synonyms:
+          - "recency value"
+        description: RFM recency component - days since last purchase
+        expr: customers.RFM_RECENCY
+        data_type: NUMBER
+      
+      - name: rfm_frequency
+        synonyms:
+          - "frequency value"
+        description: RFM frequency component - total number of orders
+        expr: customers.RFM_FREQUENCY
+        data_type: NUMBER
+      
+      - name: rfm_monetary
+        synonyms:
+          - "monetary value"
+        description: RFM monetary component - total amount spent
+        expr: customers.RFM_MONETARY
+        data_type: NUMBER
+      
+      - name: recency_score
+        synonyms:
+          - "R score"
+          - "recency rating"
+        description: RFM recency score (1-5, higher is better/more recent)
+        expr: customers.RECENCY_SCORE
+        data_type: NUMBER
+      
+      - name: frequency_score
+        synonyms:
+          - "F score"
+          - "frequency rating"
+        description: RFM frequency score (1-5, higher is better/more frequent)
+        expr: customers.FREQUENCY_SCORE
+        data_type: NUMBER
+      
+      - name: monetary_score
+        synonyms:
+          - "M score"
+          - "monetary rating"
+        description: RFM monetary score (1-5, higher is better/higher spend)
+        expr: customers.MONETARY_SCORE
+        data_type: NUMBER
+      
+      - name: engagement_score
+        synonyms:
+          - "customer engagement"
+          - "engagement rating"
+        description: Overall engagement score combining multiple behavioral factors
+        expr: customers.ENGAGEMENT_SCORE
+        data_type: NUMBER
+    
+    metrics:
+      - name: total_customers
+        synonyms:
+          - "customer count"
+          - "number of customers"
+        description: Total count of customers
+        expr: COUNT(DISTINCT customers.CUSTOMER_ID)
+      
+      - name: total_revenue
+        synonyms:
+          - "total sales"
+          - "revenue"
+        description: Sum of all customer spending
+        expr: SUM(customers.TOTAL_SPENT)
+      
+      - name: average_customer_lifetime_value
+        synonyms:
+          - "avg CLV"
+          - "mean customer value"
+        description: Average lifetime value across all customers
+        expr: AVG(customers.CUSTOMER_LIFETIME_VALUE)
+      
+      - name: average_orders_per_customer
+        synonyms:
+          - "avg orders"
+          - "mean order count"
+        description: Average number of orders per customer
+        expr: AVG(customers.TOTAL_ORDERS)
+      
+      - name: churn_risk_count
+        synonyms:
+          - "at-risk customers"
+          - "potential churners"
+        description: Count of customers at risk of churning (>90 days inactive)
+        expr: COUNT(CASE WHEN customers.DAYS_SINCE_LAST_PURCHASE > 90 THEN 1 END)
+      
+      - name: active_customers
+        synonyms:
+          - "currently active"
+          - "active customer count"
+        description: Count of active customers
+        expr: COUNT(CASE WHEN customers.CUSTOMER_STATUS = 'Active' THEN 1 END)
+      
+      - name: champion_customers
+        synonyms:
+          - "champions count"
+          - "best customers"
+        description: Count of champion segment customers
+        expr: COUNT(CASE WHEN customers.CUSTOMER_SEGMENT = 'Champions' THEN 1 END)
+    
+    filters:
+      - name: active_only
+        synonyms:
+          - "active customers only"
+          - "exclude inactive"
+        description: Filter to include only active customers
+        expr: customers.CUSTOMER_STATUS = 'Active'
+      
+      - name: high_value
+        synonyms:
+          - "valuable customers"
+          - "big spenders"
+        description: Filter for high-value customers (CLV > $1000)
+        expr: customers.CUSTOMER_LIFETIME_VALUE > 1000
+      
+      - name: recent_purchasers
+        synonyms:
+          - "recently active"
+          - "bought recently"
+        description: Customers who purchased within last 30 days
+        expr: customers.DAYS_SINCE_LAST_PURCHASE <= 30
+      
+      - name: at_risk
+        synonyms:
+          - "churn risk"
+          - "potentially churning"
+        description: Customers at risk of churning (>90 days since last order)
+        expr: customers.DAYS_SINCE_LAST_PURCHASE > 90 AND customers.CUSTOMER_STATUS = 'Active'
+      
+      - name: champions
+        synonyms:
+          - "best customers only"
+          - "champion segment"
+        description: Filter for champion segment customers only
+        expr: customers.CUSTOMER_SEGMENT = 'Champions'
+
+verified_queries:
+  - name: total_active_customers
+    question: "How many active customers do we have?"
+    sql: |
+      SELECT COUNT(DISTINCT CUSTOMER_ID) AS ACTIVE_CUSTOMERS
+      FROM RETAIL360_GOLD.ANALYTICS.CUSTOMER_360
+      WHERE CUSTOMER_STATUS = 'Active'
+  
+  - name: average_clv_by_segment
+    question: "What is the average customer lifetime value by segment?"
+    sql: |
+      SELECT 
+        CUSTOMER_SEGMENT,
+        AVG(CUSTOMER_LIFETIME_VALUE) AS AVG_CLV,
+        COUNT(*) AS CUSTOMER_COUNT
+      FROM RETAIL360_GOLD.ANALYTICS.CUSTOMER_360
+      GROUP BY CUSTOMER_SEGMENT
+      ORDER BY AVG_CLV DESC
+  
+  - name: at_risk_customers_count
+    question: "How many customers are at risk of churning?"
+    sql: |
+      SELECT COUNT(*) AS AT_RISK_COUNT
+      FROM RETAIL360_GOLD.ANALYTICS.CUSTOMER_360
+      WHERE DAYS_SINCE_LAST_PURCHASE > 90
+      AND CUSTOMER_STATUS = 'Active'
+  
+  - name: top_states_by_revenue
+    question: "Which states generate the most revenue?"
+    sql: |
+      SELECT 
+        STATE,
+        SUM(TOTAL_SPENT) AS TOTAL_REVENUE,
+        COUNT(DISTINCT CUSTOMER_ID) AS CUSTOMER_COUNT
+      FROM RETAIL360_GOLD.ANALYTICS.CUSTOMER_360
+      GROUP BY STATE
+      ORDER BY TOTAL_REVENUE DESC
+      LIMIT 10
+  
+  - name: champion_customers_profile
+    question: "Show me the profile of champion customers"
+    sql: |
+      SELECT 
+        COUNT(*) AS CHAMPION_COUNT,
+        AVG(TOTAL_ORDERS) AS AVG_ORDERS,
+        AVG(CUSTOMER_LIFETIME_VALUE) AS AVG_CLV,
+        AVG(DAYS_SINCE_LAST_PURCHASE) AS AVG_RECENCY
+      FROM RETAIL360_GOLD.ANALYTICS.CUSTOMER_360
+      WHERE CUSTOMER_SEGMENT = 'Champions'
