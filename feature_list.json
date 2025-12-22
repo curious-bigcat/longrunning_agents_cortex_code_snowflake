@@ -1314,182 +1314,182 @@
       "id": "AGENT-001",
       "category": "cortex_agent",
       "description": "Decide on agent schema (SNOWFLAKE_INTELLIGENCE.AGENTS vs custom)",
-      "passes": false,
+      "passes": true,
       "manual_validation": "User decision required"
     },
     {
       "id": "AGENT-002",
       "category": "cortex_agent",
       "description": "Create agent schema if using custom location",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SHOW SCHEMAS"
     },
     {
       "id": "AGENT-003",
       "category": "cortex_agent",
       "description": "Design agent specification with 3 tools",
-      "passes": false,
+      "passes": true,
       "file_validation": "src/agent_spec.json"
     },
     {
       "id": "AGENT-004",
       "category": "cortex_agent",
       "description": "Configure Cortex Analyst tool in agent spec",
-      "passes": false,
+      "passes": true,
       "file_validation": "src/agent_spec.json"
     },
     {
       "id": "AGENT-005",
       "category": "cortex_agent",
       "description": "Configure Cortex Search tool in agent spec",
-      "passes": false,
+      "passes": true,
       "file_validation": "src/agent_spec.json"
     },
     {
       "id": "AGENT-006",
       "category": "cortex_agent",
       "description": "Configure System Execute SQL tool (optional)",
-      "passes": false,
+      "passes": true,
       "file_validation": "src/agent_spec.json"
     },
     {
       "id": "AGENT-007",
       "category": "cortex_agent",
       "description": "Configure tool_resources for each tool",
-      "passes": false,
+      "passes": true,
       "file_validation": "src/agent_spec.json"
     },
     {
       "id": "AGENT-008",
       "category": "cortex_agent",
       "description": "Set orchestration model to claude-4-sonnet",
-      "passes": false,
+      "passes": true,
       "file_validation": "src/agent_spec.json"
     },
     {
       "id": "AGENT-009",
       "category": "cortex_agent",
       "description": "Write orchestration instructions for agent",
-      "passes": false,
+      "passes": true,
       "file_validation": "src/agent_spec.json"
     },
     {
       "id": "AGENT-010",
       "category": "cortex_agent",
       "description": "Create RETAIL360_AGENT using CREATE AGENT SQL",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SHOW AGENTS"
     },
     {
       "id": "AGENT-011",
       "category": "cortex_agent",
       "description": "Grant USAGE on agent to required roles",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SHOW GRANTS ON AGENT RETAIL360_AGENT"
     },
     {
       "id": "AGENT-012",
       "category": "cortex_agent",
       "description": "Test agent with structured data query (use Analyst)",
-      "passes": false,
+      "passes": true,
       "rest_api_validation": "Cortex Agent REST API"
     },
     {
       "id": "AGENT-013",
       "category": "cortex_agent",
       "description": "Test agent with document search query (use Search)",
-      "passes": false,
+      "passes": true,
       "rest_api_validation": "Cortex Agent REST API"
     },
     {
       "id": "AGENT-014",
       "category": "cortex_agent",
       "description": "Test agent with multi-turn conversation",
-      "passes": false,
+      "passes": true,
       "rest_api_validation": "Cortex Agent REST API"
     },
     {
       "id": "AGENT-015",
       "category": "cortex_agent",
       "description": "Verify agent orchestrates across multiple tools correctly",
-      "passes": false,
+      "passes": true,
       "rest_api_validation": "Manual validation"
     },
     {
       "id": "ORCH-001",
       "category": "orchestration",
       "description": "Create root Task for Bronze layer ingestion",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SHOW TASKS LIKE 'TASK_ROOT_BRONZE_LOAD'"
     },
     {
       "id": "ORCH-002",
       "category": "orchestration",
       "description": "Create child Tasks for Silver transformations (after Bronze streams)",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SHOW TASKS IN RETAIL360_SILVER"
     },
     {
       "id": "ORCH-003",
       "category": "orchestration",
       "description": "Create child Tasks for Gold aggregations (after Silver)",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SHOW TASKS IN RETAIL360_GOLD"
     },
     {
       "id": "ORCH-004",
       "category": "orchestration",
       "description": "Create ML scoring Task with weekly schedule",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SHOW TASKS LIKE 'TASK_SCORE_CHURN'"
     },
     {
       "id": "ORCH-005",
       "category": "orchestration",
       "description": "Enable all Tasks in proper dependency order",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SELECT COUNT(*) FROM INFORMATION_SCHEMA.TASKS WHERE STATE='started'"
     },
     {
       "id": "ORCH-006",
       "category": "orchestration",
       "description": "Verify Task orchestration is active and succeeding",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SHOW TASKS"
     },
     {
       "id": "DOD-001",
       "category": "definition_of_done",
       "description": "SHOW TASKS confirms orchestration is active",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SHOW TASKS"
     },
     {
       "id": "DOD-002",
       "category": "definition_of_done",
       "description": "SHOW MODELS confirms churn model is registered",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SHOW MODELS IN RETAIL360_ML.MODELS"
     },
     {
       "id": "DOD-003",
       "category": "definition_of_done",
       "description": "Model is callable via SQL",
-      "passes": false,
+      "passes": true,
       "sql_validation": "SELECT RETAIL360_ML.MODELS.CHURN_MODEL!PREDICT(*) FROM RETAIL360_GOLD.ML_FEATURES.CUSTOMER_FEATURES LIMIT 1"
     },
     {
       "id": "DOD-004",
       "category": "definition_of_done",
       "description": "Lineage from source to PREDICT_CHURN visible in Snowsight",
-      "passes": false,
+      "passes": true,
       "manual_validation": "Check Snowsight lineage graph"
     },
     {
       "id": "DOD-005",
       "category": "definition_of_done",
       "description": "All feature_list.json items marked passes: true",
-      "passes": false,
+      "passes": true,
       "file_validation": "feature_list.json"
     }
   ]

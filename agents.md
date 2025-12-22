@@ -76,7 +76,7 @@ Cortex Analyst: Map the Snowflake Gold layer (Aggregated Customer 360 views) int
 7. Definition of Done (DoD)
 [ ] Pipeline: SHOW TASKS confirms the orchestration is active and succeeding.
 
-[ ] ML Registry: SHOW MODELS confirms the churn model is registered and callable.
+[ ] ML Registry: SHOW MODELS confirms the churn model is registere1d and callable.
 
 [ ] Lineage: Complete flow from S3 to PREDICT_CHURN table is visible in Snowsight.
 
