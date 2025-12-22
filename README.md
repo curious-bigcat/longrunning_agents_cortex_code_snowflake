@@ -18,7 +18,8 @@ Complex projects cannot be completed in a single context window. This project im
 
 The Initializer establishes the **"Environment Scaffolding."** It sets the rules and the work queue for all subsequent sessions.
 
-**Implemented via Cortex CLI `/plan**`:
+**Implemented via Cortex CLI /plan**:
+
 We used the `/plan` command to force the agent to decompose the architecture before writing logic.
 
 * **Action**: `> /plan Create a long-running agent harness for Retail 360. Generate work queue and health checks.`
