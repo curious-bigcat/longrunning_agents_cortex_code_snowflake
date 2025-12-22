@@ -1,8 +1,4 @@
-Here is the modified version of your documentation. I have integrated the technical specifics of **how** the Cortex Code CLI was used (via `/plan`, `/skill`, and `--continue`) and added diagrams to illustrate the methodology.
-
----
-
-# 🚀 Retail 360 & Predictive Churn Platform
+# Retail 360 & Predictive Churn Platform
 
 Built with **Snowflake Cortex Code CLI** using Anthropic's [Long-Running Agent Pattern](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents) to enable reliable, multi-session development.
 
